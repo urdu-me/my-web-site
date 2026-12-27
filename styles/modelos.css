@@ -149,8 +149,7 @@ h2{font-family:var(--fd);font-weight:800;font-size:clamp(38px,5.6vw,72px);line-h
 .mcard{--ca:var(--acid);border:2px solid var(--line-d);background:var(--ink2);display:flex;flex-direction:column;min-width:0;transition:transform .2s,box-shadow .2s,border-color .2s}
 .mcard[hidden]{display:none}
 .mcard:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ca);border-color:var(--ca)}
-.m-prev{position:relative;display:block;border-bottom:2px solid var(--line-d);background:var(--ink4);overflow:hidden;cursor:pointer;user-select:none}
-.m-prev:focus-visible{outline:2px dashed var(--signal);outline-offset:-4px}
+.m-prev{position:relative;display:block;border-bottom:2px solid var(--line-d);background:var(--ink4);overflow:hidden;user-select:none}
 .m-chrome{display:flex;align-items:center;gap:9px;padding:8px 11px;background:var(--ink3);border-bottom:1px solid var(--line-d);position:relative;z-index:3}
 .m-dots{display:flex;gap:4px;flex:none}
 .m-dots i{width:8px;height:8px;border-radius:50%;border:1px solid var(--line-d);display:block}
@@ -161,8 +160,9 @@ h2{font-family:var(--fd);font-weight:800;font-size:clamp(38px,5.6vw,72px);line-h
 .pv-box iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;pointer-events:none;background:#fff;max-width:none;display:block}
 .mcard[data-kind="app"] .pv-box{background:radial-gradient(600px 420px at 50% 0%,#1c2229,#07090c 75%)}
 .mcard[data-kind="app"] .pv-box iframe{box-shadow:0 0 0 1px rgba(255,255,255,.08)}
-.veil{position:absolute;inset:0;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:14px;background:linear-gradient(transparent 42%,rgba(9,11,7,.9));opacity:0;transition:opacity .25s;pointer-events:none}
-.m-prev:hover .veil,.m-prev:focus-visible .veil{opacity:1}
+.veil{position:absolute;inset:0;z-index:4;display:flex;align-items:flex-end;justify-content:flex-start;gap:10px;padding:14px;background:linear-gradient(transparent 42%,rgba(9,11,7,.9));opacity:0;transition:opacity .25s;cursor:pointer}
+.veil:hover,.veil:focus-visible,.m-prev:hover .veil,.m-prev:focus-within .veil{opacity:1}
+.veil:focus-visible{outline:2px dashed var(--signal);outline-offset:-4px}
 .veil b{display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-weight:700;font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:var(--acid);color:var(--ink);padding:8px 11px;border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(20,22,18,.9)}
 .veil b .ic{width:11px;height:11px}
 .m-body{padding:18px;display:flex;flex-direction:column;flex:1}
@@ -353,6 +353,10 @@ footer{background:#0A0C07;border-top:1px solid var(--line-d);padding:80px 0 34px
  .totop{right:14px;bottom:14px}
  .m-actions .btn{flex:1}
  .v-band{padding:52px 0}
+}
+@media(hover:none){
+ .veil{opacity:1;background:linear-gradient(transparent 64%,rgba(9,11,7,.78))}
+ .veil b{font-size:9px;padding:7px 9px}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}

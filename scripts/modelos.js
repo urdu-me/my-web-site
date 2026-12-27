@@ -93,11 +93,11 @@
     var k = KINDS[m.kind];
     var href = hrefOf(m);
     return '<article class="mcard" data-kind="' + m.kind + '" data-id="' + m.id + '" style="--ca:' + m.accent + '">' +
-      '<div class="m-prev" role="button" tabindex="0" data-open="' + m.id + '" aria-label="Abrir demonstração de ' + esc(m.name) + ' em tela cheia">' +
+      '<div class="m-prev">' +
         '<div class="m-chrome" aria-hidden="true"><span class="m-dots"><i></i><i></i><i></i></span><span class="m-url">modelos/' + m.id + '.html</span><span class="m-kind">' + k.label + '</span></div>' +
         '<div class="pv-box">' +
           '<iframe src="' + href + '" title="Prévia do modelo ' + esc(m.name) + '" loading="lazy" tabindex="-1" scrolling="no" inert aria-hidden="true"></iframe>' +
-          '<span class="veil"><b>Ver em tela cheia<svg class="ic"><use href="#i-up"/></svg></b></span>' +
+          '<a class="veil" href="' + href + '" data-open="' + m.id + '" aria-label="Abrir demonstração de ' + esc(m.name) + ' em tela cheia"><b>Ver em tela cheia<svg class="ic"><use href="#i-up"/></svg></b></a>' +
         '</div>' +
       '</div>' +
       '<div class="m-body">' +
@@ -110,8 +110,8 @@
           '<span class="m-days">' + esc(m.days) + '<br>' + esc(m.plan) + '</span>' +
         '</div>' +
         '<div class="m-actions">' +
-          '<button class="btn sm" type="button" data-open="' + m.id + '">Ver demo</button>' +
-          '<a class="btn sm ghost" href="' + href + '" target="_blank" rel="noopener">Abrir<svg class="ic"><use href="#i-up"/></svg></a>' +
+          '<a class="btn sm" href="' + href + '" data-open="' + m.id + '">Ver demo</a>' +
+          '<a class="btn sm ghost" href="' + href + '" data-direct target="_blank" rel="noopener">Abrir<svg class="ic"><use href="#i-up"/></svg></a>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -205,13 +205,11 @@
     grid.innerHTML = MODELS.map(cardHTML).join('');
     cards = $$('.mcard', grid);
     grid.addEventListener('click', function(e){
-      var t = e.target.closest('[data-open]');
-      if (t) openViewer(t.getAttribute('data-open'));
-    });
-    grid.addEventListener('keydown', function(e){
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      var t = e.target.closest('.m-prev');
-      if (t) { e.preventDefault(); openViewer(t.getAttribute('data-open')); }
+      if (e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var direct = e.target.closest ? e.target.closest('[data-direct]') : null;
+      if (direct) { e.preventDefault(); openDirect(direct.getAttribute('href')); return; }
+      var open = e.target.closest ? e.target.closest('[data-open]') : null;
+      if (open) { e.preventDefault(); openViewer(open.getAttribute('data-open')); }
     });
     renderChips();
     applyFilter();
@@ -264,6 +262,17 @@
     });
     var device = $('#vDevice');
     if (device) device.setAttribute('data-dev', dev);
+  }
+
+  function openDirect(href){
+    if (!href) return;
+    var w = null;
+    try { w = window.open(href, '_blank'); } catch (err) { w = null; }
+    if (w) {
+      try { w.focus(); } catch (err) {}
+    } else {
+      window.location.href = href;
+    }
   }
 
   function openViewer(id){
@@ -327,6 +336,13 @@
       if (!current) return;
       var fr = $('#vFrame');
       fr.src = hrefOf(current) + '?r=' + Date.now();
+    });
+    var openBtn = $('#vOpen');
+    if (openBtn) openBtn.addEventListener('click', function(e){
+      if (!current) return;
+      if (e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      openDirect(hrefOf(current));
     });
     window.addEventListener('resize', function(){ if (viewerOpen) fitDevice(); });
     if ('ResizeObserver' in window) {
