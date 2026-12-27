@@ -327,7 +327,7 @@ $$('[data-pick]').forEach(function(btn){
   var k=btn.getAttribute('data-pick');
   if(k==='clube'){
    $('#fPeca').value='clube';
-   $('#fMessage').value='Quero entrar no Clube Urdume (R$ 59/mês). Meu negócio: ';
+   $('#fMessage').value='Quero entrar no Clube Urdume (R$ 200/mês). Meu negócio: ';
    document.getElementById('contato').scrollIntoView({behavior:reduced?'auto':'smooth'});
    toast('Clube selecionado. Conta pra gente do seu negócio.');
    setTimeout(function(){$('#fName').focus({preventScroll:true})},reduced?0:700);

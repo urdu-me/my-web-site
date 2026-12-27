@@ -157,8 +157,8 @@
 
   <div class="matcher" data-reveal>
    <span class="m-label">Quanto cabe no seu bolso por mês?</span>
-   <input type="range" id="budgetRange" min="20" max="600" step="10" value="150" aria-label="Seu teto de pagamento por mês, em reais">
-   <output class="m-out" id="budgetOut" for="budgetRange">R$ 150/mês</output>
+   <input type="range" id="budgetRange" min="20" max="600" step="10" value="200" aria-label="Seu teto de pagamento por mês, em reais">
+   <output class="m-out" id="budgetOut" for="budgetRange">R$ 200/mês</output>
    <span class="m-help" id="budgetHelp" aria-live="polite">Com esse teto, <b>3 de 5</b> peças cabem no bolso.</span>
   </div>
 
@@ -198,7 +198,7 @@
      <ul class="tag-inc">
       <li><svg class="ic"><use href="#i-spark"/></svg>Até 5 seções, no seu estilo</li>
       <li><svg class="ic"><use href="#i-spark"/></svg>Botão WhatsApp + mapa + formulário</li>
-      <li><svg class="ic"><use href="#i-spark"/></svg>Hospedagem inclusa no 1º ano</li>
+      <li><svg class="ic"><use href="#i-spark"/></svg>Hospedagem e domínio à parte, no seu nome</li>
      </ul>
      <div class="tag-bar" aria-hidden="true"></div>
      <div class="tag-sku"><svg class="on-paper" aria-hidden="true"><use href="#brandMark"/></svg>URD-002</div>
@@ -251,12 +251,12 @@
 
   <div class="clube" data-reveal>
    <span class="clube-stamp">SEM FIDELIDADE · CANCELA QUANDO QUISER</span>
-   <span class="tag-stamp" data-stamp data-price="59">CABE NO BOLSO</span>
-   <div class="clube-price"><small>clube Urdume</small><b>R$ 59<span style="font-size:.4em">/mês</span></b></div>
+   <span class="tag-stamp" data-stamp data-price="200">CABE NO BOLSO</span>
+   <div class="clube-price"><small>clube Urdume</small><b>R$ 200<span style="font-size:.4em">/mês</span></b></div>
    <div>
     <h3>Prefere assinar? Tem isso também.</h3>
-    <p>Seu site no ar, sempre atualizado, com alguém de verdade pra chamar quando algo quebrar. Sem entrada, sem multa, sem letra miúda.</p>
-    <div class="clube-feats"><i>site no ar incluso</i><i>2 alterações por mês</i><i>suporte no WhatsApp</i><i>backup todo dia</i></div>
+    <p>Seu site cuidado por quem costurou: 2 alterações simples por mês (texto, foto, preço ou link — até 30 min cada), suporte no WhatsApp em dias úteis e backup diário. Hospedagem e domínio ficam à parte, no seu nome, num padrão único pra todo cliente. Sem entrada, sem multa.</p>
+    <div class="clube-feats"><i>2 alterações simples/mês</i><i>suporte no WhatsApp</i><i>backup diário</i><i>hospedagem e domínio à parte</i></div>
    </div>
    <button class="btn" type="button" data-pick="clube">Entrar no clube<svg class="ic"><use href="#i-arrow"/></svg></button>
   </div>
@@ -314,7 +314,7 @@
  <div class="wrap">
   <div class="sec-head" data-reveal><span class="l"><svg class="ic"><use href="#i-spark"/></svg>( 03 ) — Ficha técnica ao vivo</span><span class="r">fl. 03 / monte sua peça</span></div>
   <h2 data-reveal>Sua peça,<br>seu preço.</h2>
-  <p class="sec-intro" data-reveal>Mexa nas medidas e veja o preço recalcular na hora — à vista, em 12x ou com entrada. O valor que aparecer aqui é o ponto de partida do contrato, não uma isca.</p>
+  <p class="sec-intro" data-reveal>Mexa nas medidas e veja o preço recalcular na hora — à vista, em 12x ou com entrada. O valor que aparecer aqui é o ponto de partida do contrato, não uma isca. Hospedagem e domínio ficam à parte, no seu nome.</p>
   <div class="cfg-grid">
    <div class="cfg-panel" data-reveal>
     <div>
@@ -347,7 +347,7 @@
      <div class="tgl-list">
       <label class="tgl"><input type="checkbox" id="tglLogo"><span class="tgl-box"></span><span class="tgl-txt">Logo &amp; identidade<small>+ R$ 190 · sua cara, do zero</small></span></label>
       <label class="tgl"><input type="checkbox" id="tglTextos"><span class="tgl-box"></span><span class="tgl-txt">Textos prontos<small>+ R$ 120 · a gente escreve</small></span></label>
-      <label class="tgl"><input type="checkbox" id="tglDominio" checked><span class="tgl-box"></span><span class="tgl-txt">Domínio + e-mail 1 ano<small>+ R$ 90 · .com.br seu</small></span></label>
+      <label class="tgl"><input type="checkbox" id="tglDominio" checked><span class="tgl-box"></span><span class="tgl-txt">Domínio + e-mail · 1 ano<small>+ R$ 90 · no seu nome</small></span></label>
       <label class="tgl"><input type="checkbox" id="tglAula"><span class="tgl-box"></span><span class="tgl-txt">Aula em vídeo<small>+ R$ 80 · gravada, sua pra sempre</small></span></label>
      </div>
     </div>
@@ -642,7 +642,7 @@
        <option value="primeiro">Primeiro Ponto · site · R$ 690</option>
        <option value="firme">Ponto Firme · sistema · R$ 2.900</option>
        <option value="inteira">Peça Inteira · sistema completo · R$ 6.900</option>
-       <option value="clube">Clube Urdume · R$ 59/mês</option>
+       <option value="clube">Clube Urdume · R$ 200/mês</option>
       </select>
      </div>
      <div class="field" data-field="message">
@@ -684,7 +684,11 @@
      </div>
      <div class="faq-item">
       <button class="faq-q" type="button" aria-expanded="false">Tem mensalidade escondida?<svg class="ic"><use href="#i-plus"/></svg></button>
-      <div class="acc"><div><p class="faq-a">Não. Você paga a peça e ela é sua. Custos de terceiros (domínio, servidor) são mostrados antes, no seu nome. O Clube de R$ 59/mês é opcional e cancela quando quiser.</p></div></div>
+      <div class="acc"><div><p class="faq-a">Não. Você paga a peça e ela é sua. Custos de terceiros (domínio e hospedagem) são mostrados antes, no seu nome, com valores padronizados para todos os clientes. O Clube de R$ 200/mês é opcional e cancela quando quiser.</p></div></div>
+     </div>
+     <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">O que entra no Clube Urdume?<svg class="ic"><use href="#i-plus"/></svg></button>
+      <div class="acc"><div><p class="faq-a">Dois ajustes simples por mês (texto, foto, preço ou link — até 30 min cada), suporte no WhatsApp em dias úteis e backup diário. Hospedagem e domínio são contratados à parte, no seu nome. Sem fidelidade: cancela quando quiser.</p></div></div>
      </div>
      <div class="faq-item">
       <button class="faq-q" type="button" aria-expanded="false">Como funciona o parcelamento?<svg class="ic"><use href="#i-plus"/></svg></button>
@@ -718,7 +722,7 @@
    </div>
    <div class="foot-col">
     <h5>Peças</h5>
-    <a href="#precos">Retalho · R$ 390</a><a href="#precos">Primeiro Ponto · R$ 690</a><a href="#precos">Ponto Firme · R$ 2.900</a><a href="#precos">Peça Inteira · R$ 6.900</a><a href="#precos">Clube · R$ 59/mês</a>
+    <a href="#precos">Retalho · R$ 390</a><a href="#precos">Primeiro Ponto · R$ 690</a><a href="#precos">Ponto Firme · R$ 2.900</a><a href="#precos">Peça Inteira · R$ 6.900</a><a href="#precos">Clube · R$ 200/mês</a>
    </div>
    <div class="foot-col">
     <h5>Fora da oficina</h5>
@@ -753,6 +757,6 @@
  </div>
 </div>
 
-<script src="./scripts/main.js?v=20261227a" defer></script>
+<script src="./scripts/main.js?v=20261227b" defer></script>
 </body>
 </html>

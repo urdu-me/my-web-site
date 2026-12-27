@@ -14,9 +14,11 @@ Sites, sistemas e automações sob medida a partir de **R$ 390**, em **12x sem j
 | Primeiro Ponto (site) | R$ 690 | 12x de R$ 57,50 | ~7 dias | site a partir de R$ 690 |
 | Ponto Firme (sistema) | R$ 2.900 | 12x de R$ 241,67 | ~21 dias | sistema a partir de R$ 2.900 |
 | Peça Inteira (sistema completo) | R$ 6.900 | 12x de R$ 575,00 | ~45 dias | — |
-| Clube Urdume | R$ 59/mês | — | contínuo | — |
+| Clube Urdume | R$ 200/mês | — | contínuo | 2 alterações simples/mês (até 30 min cada), suporte no WhatsApp em dias úteis e backup diário; hospedagem e domínio à parte |
 
 No configurador: App simples a partir de R$ 5.900, seções/telas adicionais a partir de R$ 70–R$ 220, integrações a partir de R$ 70–R$ 200, acabamentos (logo R$ 190, textos R$ 120, domínio + e-mail R$ 90, aula em vídeo R$ 80), 5% de desconto à vista, 12x sem juros ou 30% de entrada + 10x. Os moldes (`moldes.html`) têm tabela própria (estilos a partir de R$ 630).
+
+**Hospedagem e domínio:** são custos à parte, pagos pelo cliente no nome dele (sem estarem embutidos no preço da peça nem no Clube). Todos os clientes usam o mesmo servidor padronizado da oficina, para terem valores iguais de hospedagem; a tabela pública desses valores ainda será definida. Domínio .com.br: R$ 40/ano no Registro.br.
 
 </div>
 
