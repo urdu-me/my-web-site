@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F58A4E'/%3E%3Crect x='8' y='9' width='16' height='13' rx='2' fill='%231B1B1B'/%3E%3Cpath d='M12 13h8M12 17h5' stroke='%23F58A4E' stroke-width='1.8'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balcão — PDV e gestão para bares, cafés e bistrôs</title>
+<meta name="description" content="Balcão: ponto de venda simples e completo para bares, cafés e bistrôs. Vendas, estoque e financeiro no mesmo lugar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F2ED;--card:#FFFFFF;--ink:#1B1820;--mut:#77717F;--line:#E7E3DC;--line2:#D5CFC5;
+  --side:#191521;--side2:#241E30;--orange:#E25C22;--orange2:#FCEBE2;--green:#2B8A62;--green2:#E2F3EA;
+  --amber:#B77A17;--amber2:#FBF1DE;--red:#B5473B;--red2:#FBE9E6;--blue:#356E9E;--blue2:#E7F1F8;
+  --r:15px;--sh:0 1px 2px rgba(25,21,33,.04),0 10px 26px -20px rgba(25,21,33,.3);
+  --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+svg{display:block}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.tnum{font-variant-numeric:tabular-nums}
+.app{display:flex;min-height:100vh}
+.side{width:232px;flex:none;background:var(--side);color:#D8D2E2;display:flex;flex-direction:column;padding:20px 14px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 20px}
+.brand .mk{width:36px;height:36px;border-radius:11px;background:var(--orange);color:#fff;display:grid;place-items:center;flex:none}
+.brand .mk svg{width:21px;height:21px}
+.brand b{font-size:18px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.1}
+.brand small{font-size:10px;color:#938BA2;display:block;margin-top:2px}
+.store{background:var(--side2);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:10px 12px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.store .av{width:30px;height:30px;border-radius:9px;background:#3B2C47;color:#F3B18F;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.store b{font-size:12.5px;font-weight:600;display:block}
+.store span{font-size:10.5px;color:#938BA2}
+.side nav{display:flex;flex-direction:column;gap:3px}
+.side .lbl{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#7A7288;padding:10px 10px 5px;font-weight:700}
+.nav-btn{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;font-size:13px;font-weight:500;color:#BDB5CB;transition:.18s;text-align:left;width:100%}
+.nav-btn svg{width:17px;height:17px;flex:none;opacity:.85}
+.nav-btn:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-btn.on{background:var(--orange);color:#fff;font-weight:600}
+.nav-btn.on svg{opacity:1}
+.nav-btn .badge{margin-left:auto;background:rgba(255,255,255,.14);padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700}
+.nav-btn.on .badge{background:rgba(255,255,255,.24)}
+.side-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.08);padding-top:14px}
+.userbox{display:flex;align-items:center;gap:10px;padding:6px 8px}
+.userbox .av{width:32px;height:32px;border-radius:50%;background:#F3D9CB;color:#8A3A15;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.userbox b{font-size:12.5px;display:block;font-weight:600}
+.userbox span{font-size:10.5px;color:#938BA2}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;background:rgba(244,242,237,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:14px 26px}
+.top h1{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pill.open{background:var(--green2);color:#1D6B4B}
+.pill i{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+.pill.date{background:var(--card);border:1px solid var(--line);color:var(--mut);font-weight:600}
+.icon-btn{width:38px;height:38px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none;position:relative;transition:.18s}
+.icon-btn:hover{border-color:var(--line2)}
+.icon-btn svg{width:17px;height:17px;color:#55505E}
+.icon-btn .dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--orange);border:2px solid var(--card)}
+.top>.av{width:38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.content{padding:24px 26px 40px;max-width:1440px;width:100%}
+.view{display:none;animation:vin .3s ease both}
+.view.on{display:block}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 17px;box-shadow:var(--sh);min-width:0}
+.kpi .k-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+.kpi .k-top span{font-size:11.5px;color:var(--mut);font-weight:600}
+.kpi .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+.kpi .ic svg{width:16px;height:16px}
+.kpi .val{font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.kpi .foot{font-size:11px;color:var(--mut);margin-top:6px}
+.ic.o{background:var(--orange2);color:var(--orange)}.ic.g{background:var(--green2);color:var(--green)}.ic.b{background:var(--blue2);color:var(--blue)}.ic.a{background:var(--amber2);color:var(--amber)}
+
+/* PDV */
+.pos{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;align-items:start}
+.cats{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.cat{padding:8px 14px;border-radius:999px;font-size:12px;font-weight:600;background:var(--card);border:1px solid var(--line);color:#514B59;transition:.18s;white-space:nowrap}
+.cat:hover{border-color:var(--line2)}
+.cat.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;transition:.2s;box-shadow:var(--sh);position:relative;display:flex;flex-direction:column;padding:0}
+.prod:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 16px 30px -20px rgba(25,21,33,.45)}
+.prod-art{aspect-ratio:16/10;display:grid;place-items:center;position:relative}
+.prod-art svg{width:72%;height:72%}
+.prod-info{padding:11px 13px 13px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex:1}
+.prod-info b{font-size:13px;font-weight:700;line-height:1.25;display:block}
+.prod-info span{font-size:12.5px;font-weight:800;color:#2F2A36;display:block;margin-top:4px}
+.prod .add{width:28px;height:28px;border-radius:9px;background:var(--orange2);color:var(--orange);display:grid;place-items:center;flex:none;transition:.18s}
+.prod .add svg{width:14px;height:14px}
+.prod:hover .add{background:var(--orange);color:#fff}
+.prod .qbadge{position:absolute;top:9px;right:9px;min-width:24px;height:24px;border-radius:8px;background:var(--orange);color:#fff;font-size:11.5px;font-weight:800;display:none;place-items:center;padding:0 6px;z-index:2}
+.prod.in .qbadge{display:grid}
+
+.order{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);position:sticky;top:84px;overflow:hidden}
+.order-head{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.order-head b{font-size:14.5px;font-weight:800}
+.order-head span{font-size:11.5px;color:var(--mut);font-weight:600}
+.order-list{max-height:320px;overflow-y:auto;padding:6px 0}
+.o-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 17px;border-bottom:1px dashed var(--line);font-size:12.5px}
+.o-item:last-child{border-bottom:0}
+.o-item b{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.o-item small{color:var(--mut);font-size:11px}
+.qty{display:flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px}
+.qty button{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-weight:800;color:#5B5564}
+.qty button:hover{background:#fff;color:var(--ink)}
+.qty b{min-width:18px;text-align:center;font-weight:700;font-size:12px}
+.o-price{font-weight:700;font-size:12.5px;white-space:nowrap}
+.o-empty{padding:34px 20px;text-align:center;color:var(--mut);font-size:12.5px}
+.o-empty b{display:block;color:var(--ink);font-size:14px;margin-bottom:5px}
+.o-empty svg{width:34px;height:34px;margin:0 auto 10px;color:#CFC8BE}
+.order-foot{padding:14px 17px 17px;border-top:1px solid var(--line);background:#FCFBF9}
+.tot-row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-bottom:6px}
+.tot-row.total{font-size:18px;font-weight:800;color:var(--ink);padding-top:9px;margin-top:7px;border-top:1px dashed var(--line2);letter-spacing:-.02em;margin-bottom:12px}
+.pays{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.pay{padding:8px 4px;border-radius:9px;border:1px solid var(--line);font-size:11px;font-weight:700;color:#5B5564;text-align:center;transition:.18s;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pay svg{width:15px;height:15px}
+.pay:hover{border-color:var(--line2)}
+.pay.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:11px;font-size:13px;font-weight:700;transition:.18s;white-space:nowrap}
+.btn.pri{background:var(--orange);color:#fff;box-shadow:0 8px 18px -10px rgba(226,92,34,.8)}
+.btn.pri:hover{background:#C94D18;transform:translateY(-1px)}
+.btn.pri[disabled]{opacity:.42;pointer-events:none;box-shadow:none}
+.btn.ghost{border:1px solid var(--line2);background:var(--card)}
+.btn.ghost:hover{border-color:#B9B1A5}
+.btn.wide{width:100%}
+.btn svg{width:16px;height:16px}
+.order-foot .clear{width:100%;text-align:center;font-size:11.5px;color:var(--mut);font-weight:600;margin-top:9px;padding:4px}
+.order-foot .clear:hover{color:var(--red)}
+
+/* panels/tables */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panel-head h3{font-size:14.5px;font-weight:700}
+.panel-head span{font-size:11.5px;color:var(--mut)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700;text-align:left;padding:11px 18px;background:#FAF9F6;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 18px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#FCFBF9}
+.p-cell{display:flex;align-items:center;gap:10px}
+.p-cell b{display:block;font-weight:600;font-size:13px}
+.p-cell span{color:var(--mut);font-size:11px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.chip i{width:5px;height:5px;border-radius:50%;background:currentColor;display:inline-block}
+.chip.ok{background:var(--green2);color:#1D6B4B}.chip.warn{background:var(--amber2);color:var(--amber)}.chip.bad{background:var(--red2);color:var(--red)}.chip.neu{background:#EFEDE9;color:#5B5564}
+.tiny{display:inline-flex;gap:4px}
+.tiny button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:13px;color:#5B5564;background:#fff}
+.tiny button:hover{border-color:var(--orange);color:var(--orange)}
+.fin-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:start}
+.chart{padding:18px;display:flex;align-items:flex-end;gap:14px;height:230px}
+.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;height:100%}
+.chart .stack{width:100%;max-width:34px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.chart .bar{width:100%;border-radius:6px 6px 0 0;background:var(--orange);min-height:3px;transition:height .5s ease}
+.chart .col span{font-size:11px;color:var(--mut);font-weight:600}
+.chart .col em{font-style:normal;font-size:10px;color:var(--ink);font-weight:700;order:-1;margin-top:auto}
+.fchip{padding:5px 11px;border-radius:999px;border:1px solid var(--line2);font-size:11.5px;font-weight:600;color:var(--mut);background:#fff}
+.fchip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.list-row{display:flex;justify-content:space-between;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line);font-size:12.5px;align-items:center}
+.list-row:last-child{border-bottom:0}
+.list-row b{display:block;font-size:13px;font-weight:600}
+.list-row small{color:var(--mut);font-size:11px}
+.list-row .val{font-weight:800;white-space:nowrap}
+.val.in{color:var(--green)}.val.out{color:var(--red)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.m-scrim{position:absolute;inset:0;background:rgba(25,21,33,.55);backdrop-filter:blur(3px)}
+.m-panel{position:relative;background:#fff;border-radius:20px;width:100%;max-width:420px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);animation:mpop .25s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+@keyframes mpop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.m-body{padding:30px 26px 24px;text-align:center}
+.ok-ic{width:62px;height:62px;border-radius:50%;background:var(--green2);color:var(--green);display:grid;place-items:center;margin:0 auto 16px}
+.ok-ic svg{width:28px;height:28px}
+.m-body h3{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.m-body p{font-size:13px;color:var(--mut);margin-bottom:18px}
+.receipt{background:#FAF9F6;border:1px dashed var(--line2);border-radius:12px;padding:14px 16px;text-align:left;font-size:12.5px;display:grid;gap:7px;margin-bottom:18px}
+.receipt div{display:flex;justify-content:space-between;gap:14px}
+.receipt span{color:var(--mut)}
+.m-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--mut)}
+.m-close:hover{background:var(--bg);color:var(--ink)}
+.toasts{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--ink);color:#fff;padding:11px 16px;border-radius:11px;font-size:12.5px;font-weight:500;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);animation:tin .3s ease}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+@media(max-width:1120px){
+  .pos{grid-template-columns:1fr}
+  .order{position:static}
+  .fin-grid{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .app{display:block}
+  .side{position:static;width:auto;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 14px;overflow-x:auto;border-bottom:1px solid rgba(255,255,255,.08)}
+  .brand{padding:0 6px 0 0;flex:none}.brand small{display:none}.brand b{font-size:15px}
+  .store,.side-foot,.side .lbl{display:none}
+  .side nav{flex-direction:row;gap:4px;flex:none}
+  .nav-btn{padding:8px 11px;font-size:12px;white-space:nowrap}
+  .nav-btn .badge{display:none}
+  .top{padding:12px 16px}.top h1{font-size:16px}.pill.date{display:none}
+  .content{padding:16px 16px 32px}
+}
+@media(max-width:600px){
+  .prods{grid-template-columns:1fr 1fr;gap:10px}
+  .kpis{gap:10px}.kpi{padding:13px 14px}.kpi .val{font-size:21px}
+  .pays{grid-template-columns:1fr 1fr}
+  .o-item{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
+  .o-item .o-price{grid-column:2;grid-row:2;text-align:right}
+  .qty{grid-column:2;grid-row:1}
+  .chart{gap:8px;padding:14px;height:200px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1.4 11.5a1.6 1.6 0 01-1.6 1.8H5.2a1.6 1.6 0 01-1.6-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 10V7a3.5 3.5 0 017 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-box" viewBox="0 0 20 20"><path d="M10 2.5l7 3.5v8l-7 3.5L3 14V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 6l7 3.5L17 6M10 9.5v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-money" viewBox="0 0 20 20"><rect x="2.5" y="4.5" width="15" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-chart" viewBox="0 0 20 20"><path d="M3 17V3M3 17h14M6.5 13l3-4 3 2 4-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-minus" viewBox="0 0 20 20"><path d="M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-trash" viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2M6 6l.7 10.5h6.6L14 6M8.5 9v5M11.5 9v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-bell" viewBox="0 0 20 20"><path d="M5 14V9a5 5 0 0110 0v5l1.5 2h-13zM8 16.5a2 2 0 004 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-x" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-pix" viewBox="0 0 20 20"><path d="M10 2.6l7.4 7.4L10 17.4 2.6 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.4 10l3.6-3.6L13.6 10 10 13.6z" fill="currentColor"/></symbol>
+<symbol id="i-card" viewBox="0 0 20 20"><rect x="2.5" y="4.5" width="15" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 8h15M5.5 12.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-cash" viewBox="0 0 20 20"><rect x="2" y="5" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 7.5h.01M15 12.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+
+<!-- food illustrations -->
+<symbol id="f-burger" viewBox="0 0 200 160">
+  <ellipse cx="100" cy="140" rx="72" ry="10" fill="#000" opacity=".12"/>
+  <path d="M42 74c0-28 26-46 58-46s58 18 58 46z" fill="#E3A857"/><g fill="#F6E3BC"><ellipse cx="76" cy="46" rx="5" ry="2.4" transform="rotate(-18 76 46)"/><ellipse cx="104" cy="38" rx="5" ry="2.4"/><ellipse cx="128" cy="50" rx="5" ry="2.4" transform="rotate(16 128 50)"/><ellipse cx="90" cy="58" rx="4" ry="2"/><ellipse cx="116" cy="60" rx="4" ry="2"/></g>
+  <path d="M38 82c12-8 26-2 38-6s24-6 44 0 26-2 42 6c-4 12-14 10-22 8s-16 2-26 0-18 4-28 2-18 4-26-2-18-2-22-8z" fill="#6FA34D"/>
+  <rect x="40" y="92" width="120" height="18" rx="9" fill="#7A4226"/>
+  <path d="M44 108l112 0c-4 8-10 12-20 14H62c-10-2-16-6-18-14z" fill="#C68A3A"/>
+  <path d="M42 126h116c-2 12-16 18-58 18s-56-6-58-18z" fill="#E3A857"/>
+</symbol>
+<symbol id="f-frango" viewBox="0 0 200 160">
+  <circle cx="100" cy="84" r="62" fill="#F4EDE2"/><circle cx="100" cy="84" r="50" fill="#EADFCE"/>
+  <ellipse cx="88" cy="84" rx="36" ry="26" fill="#D68A3C"/><ellipse cx="80" cy="78" rx="26" ry="17" fill="#EBA955"/>
+  <g fill="#B86A26"><circle cx="68" cy="76" r="2.6"/><circle cx="80" cy="68" r="2.6"/><circle cx="94" cy="74" r="2.6"/><circle cx="102" cy="84" r="2.6"/><circle cx="84" cy="90" r="2.6"/></g>
+  <path d="M118 92l18-10c5-3 10 2 7 7l-10 14c-3 5-12 3-15-2z" fill="#F6E4C6"/>
+  <g fill="#6FA34D"><ellipse cx="60" cy="110" rx="12" ry="6" transform="rotate(-20 60 110)"/><ellipse cx="132" cy="112" rx="10" ry="5" transform="rotate(18 132 112)"/></g>
+</symbol>
+<symbol id="f-salada" viewBox="0 0 200 160">
+  <path d="M40 84h120c-2 28-22 48-60 48s-58-20-60-48z" fill="#F4EDE2"/><path d="M48 92h104c-4 20-20 32-52 32s-48-12-52-32z" fill="#EADFCE"/>
+  <ellipse cx="76" cy="78" rx="22" ry="15" transform="rotate(-22 76 78)" fill="#6FA34D"/><ellipse cx="108" cy="72" rx="20" ry="14" transform="rotate(20 108 72)" fill="#8CB35F"/><ellipse cx="96" cy="86" rx="22" ry="14" fill="#5C8B3F"/><ellipse cx="128" cy="84" rx="14" ry="10" transform="rotate(-16 128 84)" fill="#9BBE70"/>
+  <circle cx="88" cy="76" r="7" fill="#D94F35"/><circle cx="114" cy="80" r="6" fill="#E8703A"/><circle cx="100" cy="66" r="5" fill="#F2C56B"/>
+</symbol>
+<symbol id="f-panqueca" viewBox="0 0 200 160">
+  <ellipse cx="100" cy="138" rx="74" ry="10" fill="#000" opacity=".1"/>
+  <ellipse cx="100" cy="122" rx="66" ry="14" fill="#F4EDE2"/>
+  <g fill="#DDA95E" stroke="#B77B2C" stroke-width="2.5"><ellipse cx="100" cy="112" rx="44" ry="13"/><ellipse cx="100" cy="96" rx="41" ry="12"/><ellipse cx="100" cy="80" rx="38" ry="11"/></g>
+  <path d="M68 74c10-16 54-16 64 0-8 9-56 9-64 0z" fill="#F7EBD5"/><path d="M78 68c8-10 36-10 44 0-6 6-38 6-44 0z" fill="#E8703A"/>
+  <circle cx="100" cy="58" r="7" fill="#B3261E"/><path d="M100 52c2-6 6-8 10-8-1 5-4 8-10 8z" fill="#6FA34D"/>
+</symbol>
+<symbol id="f-cafe" viewBox="0 0 200 160">
+  <ellipse cx="100" cy="134" rx="58" ry="9" fill="#000" opacity=".12"/>
+  <ellipse cx="100" cy="126" rx="56" ry="10" fill="#F4EDE2"/>
+  <path d="M54 64h84v34c0 20-16 32-42 32s-42-12-42-32z" fill="#F7F2E9"/><path d="M62 72h68v24c0 14-12 24-34 24s-34-10-34-24z" fill="#6B3F2A"/><ellipse cx="96" cy="74" rx="32" ry="7" fill="#B9825A"/>
+  <path d="M138 78h10a16 16 0 010 32h-12" fill="none" stroke="#E4DACB" stroke-width="8"/>
+  <g stroke="#C9BFAF" stroke-width="4" stroke-linecap="round" fill="none"><path d="M80 50c-6-10 6-14 0-24M100 46c-6-10 6-14 0-24M120 50c-6-10 6-14 0-24"/></g>
+</symbol>
+<symbol id="f-suco" viewBox="0 0 200 160">
+  <ellipse cx="100" cy="138" rx="42" ry="8" fill="#000" opacity=".1"/>
+  <path d="M70 42h60l-8 92H78z" fill="#F7F2E9" opacity=".85"/><path d="M74 68h52l-6 62H80z" fill="#F2A03C"/><ellipse cx="100" cy="68" rx="26" ry="7" fill="#F7C06B"/>
+  <path d="M110 72L128 24" stroke="#E8703A" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="140" cy="48" r="14" fill="#F2A03C" stroke="#E8703A" stroke-width="4"/><path d="M140 34v28M126 48h28" stroke="#F7D9A8" stroke-width="2.5"/>
+  <g fill="#fff" opacity=".5"><rect x="86" y="84" width="6" height="6" rx="2"/><rect x="108" y="100" width="5" height="5" rx="2"/><rect x="94" y="114" width="4" height="4" rx="2"/></g>
+</symbol>
+<symbol id="f-bolo" viewBox="0 0 200 160">
+  <ellipse cx="100" cy="134" rx="70" ry="10" fill="#000" opacity=".1"/>
+  <ellipse cx="100" cy="124" rx="62" ry="12" fill="#F4EDE2"/>
+  <path d="M58 80h84v28c0 10-10 16-20 16H78c-10 0-20-6-20-16z" fill="#E8C078"/>
+  <path d="M58 80h84v10c-14 8-28-4-42 4-14 8-28-6-42 0z" fill="#FBF3E2"/>
+  <path d="M84 58c0-12 10-22 16-26 6 4 16 14 16 26 0 8-7 14-16 14s-16-6-16-14z" fill="#E8703A"/><circle cx="100" cy="38" r="7" fill="#B3261E"/>
+  <g fill="#6FA34D"><ellipse cx="130" cy="64" rx="9" ry="5" transform="rotate(-30 130 64)"/></g>
+</symbol>
+<symbol id="f-sanduiche" viewBox="0 0 200 160">
+  <ellipse cx="100" cy="134" rx="68" ry="10" fill="#000" opacity=".1"/>
+  <path d="M40 112L100 34l60 78z" fill="#E8C078"/><path d="M54 104L100 46l46 58z" fill="#F7EBD5"/>
+  <path d="M62 96l38-46 38 46c-12 8-24 0-38 4s-26 4-38-4z" fill="#6FA34D"/>
+  <path d="M68 102l32-36 32 36c-10 6-22-2-32 2s-22 4-32-2z" fill="#D9724A"/>
+  <path d="M76 110h48l-24 0z" fill="#F2C56B"/><circle cx="100" cy="88" r="7" fill="#B3261E"/>
+</symbol>
+</defs></svg>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand"><span class="mk"><svg><use href="#i-bag"/></svg></span><div><b>Balcão</b><small>PDV &amp; gestão</small></div></div>
+    <div class="store"><span class="av">B12</span><div><b>Balcão 12 · Bistrô</b><span>Pinheiros · SP</span></div></div>
+    <nav aria-label="Menu do sistema">
+      <span class="lbl">Operação</span>
+      <button class="nav-btn on" type="button" data-view="caixa"><svg><use href="#i-bag"/></svg>Caixa<span class="badge" id="navCart">0</span></button>
+      <button class="nav-btn" type="button" data-view="estoque"><svg><use href="#i-box"/></svg>Estoque<span class="badge" id="navLow">3</span></button>
+      <button class="nav-btn" type="button" data-view="financeiro"><svg><use href="#i-money"/></svg>Financeiro</button>
+      <span class="lbl">Gestão</span>
+      <button class="nav-btn" type="button" data-view="relatorios"><svg><use href="#i-chart"/></svg>Relatórios</button>
+    </nav>
+    <div class="side-foot"><div class="userbox"><span class="av">JO</span><div><b>Joana Oliveira</b><span>Operadora · caixa 01</span></div></div></div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <h1 id="pageTitle">Caixa</h1>
+      <span class="pill open"><i></i>Caixa aberto · 08:12</span>
+      <span class="sp"></span>
+      <span class="pill date" id="clock">—</span>
+      <button class="icon-btn" type="button" id="bellBtn" aria-label="Avisos"><svg><use href="#i-bell"/></svg><span class="dot"></span></button>
+      <span class="av">JO</span>
+    </header>
+
+    <main class="content">
+      <!-- CAIXA -->
+      <section class="view on" id="view-caixa" aria-label="Caixa e ponto de venda">
+        <div class="kpis">
+          <div class="kpi"><div class="k-top"><span>Vendas de hoje</span><span class="ic o"><svg><use href="#i-money"/></svg></span></div><div class="val tnum" id="kSales">R$ 1.284,50</div><div class="foot" id="kSalesFoot">23 vendas finalizadas</div></div>
+          <div class="kpi"><div class="k-top"><span>Ticket médio</span><span class="ic g"><svg><use href="#i-chart"/></svg></span></div><div class="val tnum" id="kTicket">R$ 55,85</div><div class="foot">por venda finalizada</div></div>
+          <div class="kpi"><div class="k-top"><span>Itens vendidos</span><span class="ic b"><svg><use href="#i-bag"/></svg></span></div><div class="val tnum" id="kItems">71</div><div class="foot">desde a abertura do caixa</div></div>
+          <div class="kpi"><div class="k-top"><span>Comanda atual</span><span class="ic a"><svg><use href="#i-bag"/></svg></span></div><div class="val tnum" id="kComanda">#1042</div><div class="foot">Mesa 04 · aberta às 12:14</div></div>
+        </div>
+        <div class="pos">
+          <div>
+            <div class="cats" id="cats" role="tablist" aria-label="Categorias do cardápio"></div>
+            <div class="prods" id="prods"></div>
+          </div>
+          <aside class="order" aria-label="Comanda atual">
+            <div class="order-head"><b>Comanda <span id="comandaNo" style="color:var(--ink)">#1042</span></b><span id="orderCount">0 itens</span></div>
+            <div class="order-list" id="orderList"></div>
+            <div class="order-foot">
+              <div class="tot-row"><span>Subtotal</span><b class="tnum" id="subtotal">R$ 0,00</b></div>
+              <div class="tot-row"><span>Taxa de serviço (10%)</span><b class="tnum" id="service">R$ 0,00</b></div>
+              <div class="tot-row total"><span>Total</span><span class="tnum" id="total">R$ 0,00</span></div>
+              <div class="pays" role="group" aria-label="Forma de pagamento">
+                <button class="pay on" type="button" data-pay="Pix"><svg><use href="#i-pix"/></svg>Pix</button>
+                <button class="pay" type="button" data-pay="Crédito"><svg><use href="#i-card"/></svg>Crédito</button>
+                <button class="pay" type="button" data-pay="Débito"><svg><use href="#i-card"/></svg>Débito</button>
+                <button class="pay" type="button" data-pay="Dinheiro"><svg><use href="#i-cash"/></svg>Dinheiro</button>
+              </div>
+              <button class="btn pri wide" type="button" id="finishBtn" disabled><svg><use href="#i-check"/></svg>Finalizar venda</button>
+              <button class="clear" type="button" id="clearBtn">Limpar comanda</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ESTOQUE -->
+      <section class="view" id="view-estoque" aria-label="Estoque">
+        <div class="kpis">
+          <div class="kpi"><div class="k-top"><span>Itens cadastrados</span><span class="ic b"><svg><use href="#i-box"/></svg></span></div><div class="val tnum" id="stTotal">8</div><div class="foot">insumos e produtos ativos</div></div>
+          <div class="kpi"><div class="k-top"><span>Baixo estoque</span><span class="ic a"><svg><use href="#i-bell"/></svg></span></div><div class="val tnum" id="stLow">0</div><div class="foot">abaixo do mínimo ideal</div></div>
+          <div class="kpi"><div class="k-top"><span>Valor em estoque</span><span class="ic g"><svg><use href="#i-money"/></svg></span></div><div class="val tnum">R$ 8.240</div><div class="foot">custo de reposição</div></div>
+          <div class="kpi"><div class="k-top"><span>Última entrada</span><span class="ic o"><svg><use href="#i-box"/></svg></span></div><div class="val tnum">Hoje</div><div class="foot">NF 4482 · Hortifruti Vila</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Controle de estoque</h3><span>Ajuste as quantidades direto na lista</span></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Produto</th><th>Categoria</th><th>Estoque atual</th><th>Mínimo</th><th>Status</th><th>Ajustar</th></tr></thead>
+            <tbody id="stockBody"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- FINANCEIRO -->
+      <section class="view" id="view-financeiro" aria-label="Financeiro">
+        <div class="kpis">
+          <div class="kpi"><div class="k-top"><span>Entradas de hoje</span><span class="ic g"><svg><use href="#i-money"/></svg></span></div><div class="val tnum">R$ 1.284,50</div><div class="foot">caixa + entregas</div></div>
+          <div class="kpi"><div class="k-top"><span>Saídas de hoje</span><span class="ic o"><svg><use href="#i-money"/></svg></span></div><div class="val tnum">R$ 412,00</div><div class="foot">fornecedores e miúdos</div></div>
+          <div class="kpi"><div class="k-top"><span>Líquido do dia</span><span class="ic b"><svg><use href="#i-chart"/></svg></span></div><div class="val tnum">R$ 872,50</div><div class="foot">margem de 67,9%</div></div>
+          <div class="kpi"><div class="k-top"><span>Contas a pagar</span><span class="ic a"><svg><use href="#i-card"/></svg></span></div><div class="val tnum">R$ 3.140</div><div class="foot">próximos 7 dias</div></div>
+        </div>
+        <div class="fin-grid">
+          <div class="panel">
+            <div class="panel-head"><h3>Vendas da semana</h3><span>em R$ · últimos 7 dias</span></div>
+            <div class="chart" id="weekChart"></div>
+            <div class="panel-head" style="border-top:1px solid var(--line);border-bottom:0"><h3>Movimentações de hoje</h3><div class="filters" id="finFilters"><button class="fchip on" type="button" data-f="tudo">Tudo</button><button class="fchip" type="button" data-f="entrada">Entradas</button><button class="fchip" type="button" data-f="saida">Saídas</button></div></div>
+            <div id="finList"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Formas de pagamento</h3><span>hoje</span></div>
+            <div style="padding:18px">
+              <div class="tot-row"><span>Pix</span><b class="tnum">R$ 642,00 · 50%</b></div>
+              <div class="bar-track" style="height:8px;background:#EFECE7;border-radius:99px;overflow:hidden;margin-bottom:13px"><div style="width:50%;height:100%;background:var(--orange);border-radius:99px"></div></div>
+              <div class="tot-row"><span>Crédito</span><b class="tnum">R$ 328,50 · 26%</b></div>
+              <div class="bar-track" style="height:8px;background:#EFECE7;border-radius:99px;overflow:hidden;margin-bottom:13px"><div style="width:26%;height:100%;background:var(--ink);border-radius:99px"></div></div>
+              <div class="tot-row"><span>Débito</span><b class="tnum">R$ 210,00 · 16%</b></div>
+              <div class="bar-track" style="height:8px;background:#EFECE7;border-radius:99px;overflow:hidden;margin-bottom:13px"><div style="width:16%;height:100%;background:#2B8A62;border-radius:99px"></div></div>
+              <div class="tot-row"><span>Dinheiro</span><b class="tnum">R$ 104,00 · 8%</b></div>
+              <div class="bar-track" style="height:8px;background:#EFECE7;border-radius:99px;overflow:hidden"><div style="width:8%;height:100%;background:var(--amber);border-radius:99px"></div></div>
+              <div style="border-top:1px dashed var(--line2);margin-top:18px;padding-top:14px;font-size:12px;color:var(--mut);line-height:1.55">Fundo de troco: <b style="color:var(--ink)">R$ 150,00</b><br>Conferido na abertura do caixa por Joana O.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RELATORIOS -->
+      <section class="view" id="view-relatorios" aria-label="Relatórios">
+        <div class="kpis">
+          <div class="kpi"><div class="k-top"><span>Vendas no mês</span><span class="ic g"><svg><use href="#i-money"/></svg></span></div><div class="val tnum">R$ 38.940</div><div class="foot">+9,2% vs. mês anterior</div></div>
+          <div class="kpi"><div class="k-top"><span>Clientes recorrentes</span><span class="ic b"><svg><use href="#i-bag"/></svg></span></div><div class="val tnum">41%</div><div class="foot">identificados no caixa</div></div>
+          <div class="kpi"><div class="k-top"><span>Produto mais vendido</span><span class="ic o"><svg><use href="#i-chart"/></svg></span></div><div class="val" style="font-size:19px">Burger da Casa</div><div class="foot">312 unidades no mês</div></div>
+          <div class="kpi"><div class="k-top"><span>Desperdício</span><span class="ic a"><svg><use href="#i-box"/></svg></span></div><div class="val tnum">1,8%</div><div class="foot">meta: abaixo de 2,5%</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Vendas por dia — últimos 14 dias</h3><span>em R$</span></div>
+          <div class="chart" id="repChart" style="height:250px"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="modal" id="okModal" role="dialog" aria-modal="true" aria-labelledby="okTitle">
+  <div class="m-scrim" data-close></div>
+  <div class="m-panel">
+    <button class="m-close" type="button" data-close aria-label="Fechar"><svg width="16" height="16"><use href="#i-x"/></svg></button>
+    <div class="m-body">
+      <span class="ok-ic"><svg><use href="#i-check"/></svg></span>
+      <h3 id="okTitle">Venda concluída</h3>
+      <p id="okSub">Pagamento registrado no caixa.</p>
+      <div class="receipt" id="receipt"></div>
+      <button class="btn pri wide" type="button" id="newSaleBtn">Nova venda</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  function brl(n){return 'R$ '+n.toFixed(2).replace('.',',')}
+
+  /* relógio */
+  function tick(){var d=new Date();$('#clock').textContent=d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
+  tick();setInterval(tick,30000);
+
+  /* cardápio */
+  var PRODUCTS=[
+    {id:1,n:'Burger da Casa',cat:'Lanches',price:32.90,art:'f-burger',bg:'linear-gradient(150deg,#FBE9DC,#F6D7C2)'},
+    {id:2,n:'Frango Crocante',cat:'Pratos',price:38.90,art:'f-frango',bg:'linear-gradient(150deg,#FBF1DD,#F5E2BD)'},
+    {id:3,n:'Salada do Balcão',cat:'Pratos',price:26.90,art:'f-salada',bg:'linear-gradient(150deg,#EAF2E2,#D7E8CA)'},
+    {id:4,n:'Panqueca de Doce de Leite',cat:'Doces',price:22.90,art:'f-panqueca',bg:'linear-gradient(150deg,#F7EFE2,#EFE0C8)'},
+    {id:5,n:'Café Expresso',cat:'Bebidas',price:7.50,art:'f-cafe',bg:'linear-gradient(150deg,#EFE7DD,#E2D4C3)'},
+    {id:6,n:'Suco de Laranja',cat:'Bebidas',price:12.90,art:'f-suco',bg:'linear-gradient(150deg,#FDF0D9,#F9E0B4)'},
+    {id:7,n:'Bolo de Cenoura',cat:'Doces',price:14.90,art:'f-bolo',bg:'linear-gradient(150deg,#FBF0DE,#F4E1C1)'},
+    {id:8,n:'Sanduíche Natural',cat:'Lanches',price:18.90,art:'f-sanduiche',bg:'linear-gradient(150deg,#EDF3E4,#DDE9CE)'}
+  ];
+  var CATS=['Destaques','Lanches','Pratos','Bebidas','Doces'];
+  var activeCat='Destaques';
+  var cart=[]; // {id, qty}
+  var pay='Pix';
+  var comanda=1042;
+  var sales={total:1284.50,count:23,items:71};
+
+  function renderCats(){
+    $('#cats').innerHTML=CATS.map(function(c){return '<button class="cat'+(c===activeCat?' on':'')+'" type="button" role="tab" aria-selected="'+(c===activeCat)+'" data-cat="'+c+'">'+c+'</button>'}).join('');
+    $$('#cats .cat').forEach(function(b){b.addEventListener('click',function(){activeCat=b.getAttribute('data-cat');renderCats();renderProds()})});
+  }
+  function prodList(){
+    if(activeCat==='Destaques')return PRODUCTS;
+    return PRODUCTS.filter(function(p){return p.cat===activeCat});
+  }
+  function cartQty(id){var it=cart.filter(function(c){return c.id===id})[0];return it?it.qty:0}
+  function renderProds(){
+    $('#prods').innerHTML=prodList().map(function(p){
+      var q=cartQty(p.id);
+      return '<button class="prod'+(q?' in':'')+'" type="button" data-id="'+p.id+'" aria-label="Adicionar '+p.n+' por '+brl(p.price)+'"><span class="qbadge">'+q+'</span><div class="prod-art" style="background:'+p.bg+'"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#'+p.art+'"/></svg></div><div class="prod-info"><div><b>'+p.n+'</b><span>'+brl(p.price)+'</span></div><span class="add"><svg><use href="#i-plus"/></svg></span></div></button>';
+    }).join('');
+    $$('#prods .prod').forEach(function(b){b.addEventListener('click',function(){addCart(+b.getAttribute('data-id'))})});
+  }
+  function addCart(id){
+    var it=cart.filter(function(c){return c.id===id})[0];
+    if(it)it.qty++; else cart.push({id:id,qty:1});
+    renderProds();renderCart();
+    var p=PRODUCTS.filter(function(x){return x.id===id})[0];
+    toast(p.n+' adicionado à comanda.');
+  }
+  function changeQty(id,delta){
+    var it=cart.filter(function(c){return c.id===id})[0];if(!it)return;
+    it.qty+=delta; if(it.qty<=0)cart=cart.filter(function(c){return c.id!==id});
+    renderCart();renderProds();
+  }
+  function removeItem(id){cart=cart.filter(function(c){return c.id!==id});renderCart();renderProds()}
+  function totals(){
+    var sub=cart.reduce(function(s,c){var p=PRODUCTS.filter(function(x){return x.id===c.id})[0];return s+p.price*c.qty},0);
+    var svc=sub*0.1; return {sub:sub,svc:svc,total:sub+svc,count:cart.reduce(function(s,c){return s+c.qty},0)};
+  }
+  function renderCart(){
+    var t=totals();
+    $('#comandaNo').textContent='#'+comanda;
+    $('#orderCount').textContent=t.count+(t.count===1?' item':' itens');
+    $('#navCart').textContent=t.count;
+    if(!cart.length){
+      $('#orderList').innerHTML='<div class="o-empty"><svg><use href="#i-bag"/></svg><b>Comanda vazia</b>Toque nos produtos ao lado para começar a venda.</div>';
+    }else{
+      $('#orderList').innerHTML=cart.map(function(c){
+        var p=PRODUCTS.filter(function(x){return x.id===c.id})[0];
+        return '<div class="o-item"><div><b>'+p.n+'</b><small>'+brl(p.price)+' cada</small></div><div class="qty"><button type="button" data-q="-1" data-id="'+p.id+'" aria-label="Diminuir '+p.n+'">−</button><b>'+c.qty+'</b><button type="button" data-q="1" data-id="'+p.id+'" aria-label="Aumentar '+p.n+'">+</button></div><span class="o-price tnum">'+brl(p.price*c.qty)+'</span></div>';
+      }).join('');
+      $$('#orderList [data-q]').forEach(function(b){b.addEventListener('click',function(){changeQty(+b.getAttribute('data-id'),+b.getAttribute('data-q'))})});
+    }
+    $('#subtotal').textContent=brl(t.sub);
+    $('#service').textContent=brl(t.svc);
+    $('#total').textContent=brl(t.total);
+    $('#finishBtn').disabled=!cart.length;
+    renderKpis();
+  }
+  $$('.pay').forEach(function(b){b.addEventListener('click',function(){$$('.pay').forEach(function(x){x.classList.remove('on')});b.classList.add('on');pay=b.getAttribute('data-pay')})});
+  $('#clearBtn').addEventListener('click',function(){if(!cart.length)return;cart=[];renderCart();renderProds();toast('Comanda limpa.')});
+
+  function renderKpis(){
+    $('#kSales').textContent=brl(sales.total);
+    $('#kSalesFoot').textContent=sales.count+' vendas finalizadas';
+    $('#kTicket').textContent=brl(sales.count?sales.total/sales.count:0);
+    $('#kItems').textContent=sales.items;
+    $('#kComanda').textContent='#'+comanda;
+  }
+
+  /* finalizar */
+  var lastFocus=null;
+  $('#finishBtn').addEventListener('click',function(){
+    if(!cart.length)return;
+    var t=totals();
+    var items=cart.map(function(c){var p=PRODUCTS.filter(function(x){return x.id===c.id})[0];return {n:p.n,q:c.qty,v:p.price*c.qty}});
+    sales.total+=t.total;sales.count++;sales.items+=t.count;
+    var rows=[['Comanda','#'+comanda],['Itens',t.count],['Subtotal',brl(t.sub)],['Taxa de serviço',brl(t.svc)],['Total',brl(t.total)],['Pagamento',pay]];
+    $('#receipt').innerHTML=items.map(function(i){return '<div><span>'+i.q+'× '+i.n+'</span><b class="tnum">'+brl(i.v)+'</b></div>'}).join('')+'<div style="border-top:1px dashed var(--line2);margin-top:3px;padding-top:7px"><span>Total pago</span><b class="tnum">'+brl(t.total)+'</b></div>';
+    $('#okSub').textContent='Pagamento em '+pay+' registrado. Comprovante enviado para a impressora.';
+    lastFocus=document.activeElement;
+    $('#okModal').classList.add('open');document.body.style.overflow='hidden';
+    $('#newSaleBtn').focus();
+    cart=[];comanda++;
+    renderCart();renderProds();
+  });
+  function closeOk(){$('#okModal').classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+  $$('#okModal [data-close]').forEach(function(el){el.addEventListener('click',closeOk)});
+  $('#newSaleBtn').addEventListener('click',closeOk);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeOk()});
+
+  /* estoque */
+  var stock=[
+    {n:'Pão brioche',c:'Panificação',q:18,min:24,u:'un'},
+    {n:'Blend de carne 160g',c:'Proteínas',q:9,min:20,u:'un'},
+    {n:'Queijo muçarela',c:'Frios',q:2.4,min:3,u:'kg'},
+    {n:'Alface crespa',c:'Hortifruti',q:5,min:4,u:'un'},
+    {n:'Café em grãos',c:'Bebidas',q:4.5,min:3,u:'kg'},
+    {n:'Leite integral',c:'Bebidas',q:12,min:10,u:'L'},
+    {n:'Chocolate meio amargo',c:'Confeitaria',q:3,min:2,u:'kg'},
+    {n:'Embalagem kraft',c:'Embalagens',q:140,min:100,u:'un'}
+  ];
+  function renderStock(){
+    var low=0;
+    $('#stockBody').innerHTML=stock.map(function(s,i){
+      var status=s.q<s.min?'bad':(s.q<=s.min*1.15?'warn':'ok');
+      if(status!=='ok')low++;
+      var label=status==='bad'?'Crítico':status==='warn'?'Atenção':'OK';
+      return '<tr><td><b style="font-weight:600">'+s.n+'</b></td><td><span class="muted" style="color:var(--mut)">'+s.c+'</span></td><td class="tnum"><b>'+s.q.toLocaleString('pt-BR')+' '+s.u+'</b></td><td class="tnum" style="color:var(--mut)">'+s.min+' '+s.u+'</td><td><span class="chip '+status+'"><i></i>'+label+'</span></td><td><div class="tiny"><button type="button" data-s="-1" data-i="'+i+'" aria-label="Diminuir '+s.n+'">−</button><button type="button" data-s="1" data-i="'+i+'" aria-label="Aumentar '+s.n+'">+</button></div></td></tr>';
+    }).join('');
+    $('#stTotal').textContent=stock.length;
+    $('#stLow').textContent=low;
+    $('#navLow').textContent=low;
+    $$('#stockBody [data-s]').forEach(function(b){b.addEventListener('click',function(){
+      var i=+b.getAttribute('data-i'), d=+b.getAttribute('data-s'), s=stock[i];
+      s.q=Math.max(0,Math.round((s.q+d)*10)/10);
+      renderStock();
+    })});
+  }
+
+  /* financeiro */
+  var weekV=[980,1260,1105,1420,1330,1180,1284.5];var weekL=['Seg','Ter','Qua','Qui','Sex','Sáb','Hoje'];
+  function renderFin(){
+    var max=1600;
+    $('#weekChart').innerHTML=weekV.map(function(v,i){return '<div class="col"><em>'+Math.round(v)+'</em><div class="stack"><div class="bar" style="height:'+Math.round(v/max*100)+'%;'+(i===6?'opacity:1':'opacity:.55')+'"></div></div><span>'+weekL[i]+'</span></div>'}).join('');
+    renderFinList('tudo');
+  }
+  var finMoves=[
+    {t:'Venda #1041 · Pix',d:'12:08',v:86.90,ty:'entrada'},
+    {t:'Venda #1040 · Crédito',d:'11:52',v:142.80,ty:'entrada'},
+    {t:'Compra Hortifruti Vila',d:'10:40',v:236.00,ty:'saida'},
+    {t:'Venda #1039 · Débito',d:'10:15',v:64.50,ty:'entrada'},
+    {t:'Embalagens · NF 2210',d:'09:30',v:176.00,ty:'saida'},
+    {t:'Venda #1038 · Dinheiro',d:'09:05',v:52.00,ty:'entrada'}
+  ];
+  function renderFinList(f){
+    var list=finMoves.filter(function(m){return f==='tudo'||m.ty===f});
+    $('#finList').innerHTML=list.map(function(m){
+      return '<div class="list-row"><div><b>'+m.t+'</b><small>'+m.d+'</small></div><span class="val tnum '+(m.ty==='entrada'?'in':'out')+'">'+(m.ty==='entrada'?'+ ':'− ')+brl(m.v)+'</span></div>';
+    }).join('');
+  }
+  $$('#finFilters .fchip').forEach(function(c){c.addEventListener('click',function(){$$('#finFilters .fchip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');renderFinList(c.getAttribute('data-f'))})});
+
+  /* relatorios */
+  var repV=[1180,1420,1310,1640,1560,1890,2150,1720,1480,1610,1750,1930,1680,1840];
+  $('#repChart').innerHTML=repV.map(function(v,i){return '<div class="col"><em>'+(i%2===0?Math.round(v):'')+'</em><div class="stack"><div class="bar" style="height:'+Math.round(v/2200*100)+'%"></div></div><span>'+String(i+13).padStart(2,'0')+'/11</span></div>'}).join('');
+
+  /* navegação */
+  var TITLES={caixa:'Caixa',estoque:'Estoque',financeiro:'Financeiro',relatorios:'Relatórios'};
+  function go(v){
+    $$('.view').forEach(function(x){x.classList.toggle('on',x.id==='view-'+v)});
+    $$('.nav-btn').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-view')===v)});
+    $('#pageTitle').textContent=TITLES[v]||v;
+    if(v==='estoque')renderStock();
+    if(v==='financeiro')renderFin();
+    window.scrollTo(0,0);
+  }
+  $$('.nav-btn').forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-view'))})});
+
+  function toast(msg){
+    var t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').appendChild(t);
+    setTimeout(function(){t.style.opacity='0';t.style.transform='translateY(6px)';setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t)},250)},2400);
+  }
+  $('#bellBtn').addEventListener('click',function(){toast('2 itens do estoque estão abaixo do mínimo ideal.')});
+
+  renderCats();renderProds();renderCart();renderStock();renderFin();
+})();
+</script>
+</body>
+</html>

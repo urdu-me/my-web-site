@@ -39,6 +39,15 @@ Este repositório contém o site institucional e interativo da **URDUME — Atel
 - **Laboratório da Marca (Brand Lab)**: prancheta interativa para testar versões do logo (`Horizontal`, `Empilhada`, `Símbolo`, `Wordmark`), paletas, espessura do fio, grade de construção, respiro e exportação direta em **SVG** ou **PNG (1600px)**.
 - **Formulário de Pedido**: validação em tempo real, geração de protocolo e fallback para e-mail.
 
+### URDUME · Modelos (`modelos.html`)
+
+Vitrine de **modelos reais** — demos navegáveis de sites, sistemas e apps, não capturas de tela — com a identidade do site e sete peças autocontidas em `modelos/*.html` (HTML, CSS e JS inline, ilustrações SVG autorais, sem imagens remotas):
+
+- **Sites** (a partir de R$ 690, ~7 dias): `clinica-viva` (clínica), `brasa` (restaurante) e `estudio-norte` (arquitetura).
+- **Sistemas** (a partir de R$ 2.900, ~21 dias): `sistema-vitalis` (gestão de clínica) e `sistema-balcao` (PDV).
+- **Apps** (a partir de R$ 5.900, ~35 dias): `app-pulso` (treino) e `app-mesa` (pedidos na mesa).
+- **Vitrine**: cards gerados por `scripts/modelos.js` com prévia ao vivo em `<iframe>` escalado (lazy, redimensionado por `ResizeObserver`), filtros por tipo com contagem, modal visualizador com alternador desktop/tablet/celular, recarregar, abrir em nova aba, CTA de WhatsApp por modelo, foco preso, `Esc`/scrim e scroll lock; seções de preços (tabela pública + Clube Urdume) e processo em quatro passos.
+
 ### URDUME · Moldes (`moldes.html`)
 
 Página separada com a biblioteca interativa de **16 estilos visuais × 14 tipos de negócio** (224 combinações), usando os mesmos tokens suavizados do site:
@@ -57,12 +66,16 @@ Página separada com a biblioteca interativa de **16 estilos visuais × 14 tipos
 my-web-site/
 ├── index.html          # Home institucional e símbolos SVG da marca
 ├── moldes.html         # URDUME · Moldes: biblioteca de estilos, laboratório e pedido
+├── modelos.html        # URDUME · Modelos: vitrine de demos navegáveis
+├── modelos/            # 7 demos autocontidos (sites, sistemas e apps)
 ├── styles/
 │   ├── main.css        # Design system, tokens, layout responsivo e animações
-│   └── moldes.css      # Estilos da página de moldes e prévias dos 16 estilos
+│   ├── moldes.css      # Estilos da página de moldes e prévias dos 16 estilos
+│   └── modelos.css     # Estilos da vitrine, cards, modal visualizador e seções
 ├── scripts/
 │   ├── main.js         # Canvas interativo, configurador, Brand Lab e UI
-│   └── moldes.js       # Catálogo, laboratório ao vivo, brief, versões e canvas
+│   ├── moldes.js       # Catálogo, laboratório ao vivo, brief, versões e canvas
+│   └── modelos.js      # Dados dos modelos, filtros, prévias em iframe e visualizador
 ├── vercel.json         # Configuração de URLs limpas, cache e headers na Vercel
 ├── .gitignore
 └── README.md

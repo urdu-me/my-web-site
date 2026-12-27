@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URDUME · Modelos — sites, sistemas e apps de verdade</title>
+<meta name="description" content="Vitrine de modelos da Urdume: sete demos navegáveis de sites, sistemas e apps em HTML, CSS e JS puro. Abra em tela cheia, teste no celular e peça o seu com a sua marca.">
+<meta name="theme-color" content="#141612">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141612'/%3E%3Cg fill='%23EFECE4'%3E%3Crect x='8' y='8' width='48' height='10'/%3E%3Crect x='8' y='27' width='48' height='10'/%3E%3Crect x='8' y='46' width='48' height='10'/%3E%3C/g%3E%3Cg fill='%23A3B86C'%3E%3Crect x='8' y='8' width='10' height='19'/%3E%3Crect x='8' y='37' width='10' height='19'/%3E%3Crect x='27' y='18' width='10' height='28'/%3E%3Crect x='46' y='8' width='10' height='19'/%3E%3Crect x='46' y='37' width='10' height='19'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/fontsource/fonts/syne@latest/latin-800-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@latest/latin-400-normal.woff2">
+<link rel="stylesheet" href="./styles/modelos.css?v=20261227a">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="brandMark" viewBox="0 0 64 64">
+<rect class="bm-weft" x="8" y="8" width="48" height="10"/><rect class="bm-weft" x="8" y="27" width="48" height="10"/><rect class="bm-weft" x="8" y="46" width="48" height="10"/>
+<rect class="bm-warp" x="8" y="8" width="10" height="19"/><rect class="bm-warp" x="8" y="37" width="10" height="19"/>
+<rect class="bm-warp" x="27" y="18" width="10" height="28"/>
+<rect class="bm-warp" x="46" y="8" width="10" height="19"/><rect class="bm-warp" x="46" y="37" width="10" height="19"/>
+<path class="bm-thread" d="M53 32C58 32 60 26 59 18" stroke-width="5" stroke-linecap="round"/><circle class="bm-eye" cx="59" cy="13.4" r="3.4" stroke-width="2.4"/>
+</symbol>
+<symbol id="brandWord" viewBox="0 0 274 48"><path fill="currentColor" d="M0 0h10v48H0zM26 0h10v48H26zM0 38h36v10H0zM44 0h10v48H44zM44 0h34v10H44zM68 10h10v18H68zM44 19h34v10H44zM57 29h11l12 19H68zM88 0h10v48H88zM88 0h40v10H88zM118 0h10v48h-10zM88 38h40v10H88zM136 0h10v48h-10zM162 0h10v48h-10zM136 38h36v10h-36zM180 0h10v48h-10zM220 0h10v48h-10zM190 0h10l9 32h-10zM220 0h10l-9 32h-10zM238 0h10v48h-10zM238 0h36v10h-36zM238 19h28v10h-28zM238 38h36v10h-36z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0l1.7 6.3L16 8l-6.3 1.7L8 16l-1.7-6.3L0 8l6.3-1.7z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 8h11M9 3.5L13.5 8 9 12.5"/></symbol>
+<symbol id="i-up" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="2" d="M3.5 12.5l9-9M5 3h7.5v7.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="2" d="M8 2v12M2 8h12"/></symbol>
+<symbol id="i-x" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 3l10 10M13 3L3 13"/></symbol>
+<symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" d="M10.5 10.5L14 14"/></symbol>
+<symbol id="i-desk" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path stroke="currentColor" stroke-width="1.6" d="M5.5 14h5"/></symbol>
+<symbol id="i-tab" viewBox="0 0 16 16"><rect x="3" y="1.5" width="10" height="13" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="i-mob" viewBox="0 0 16 16"><rect x="5" y="1.5" width="6" height="13" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 16 16"><circle cx="3.2" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="3.2" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 5.2L14.5 12M5 10.8L14.5 4"/></symbol>
+<symbol id="i-chat" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2 2h12v9H7l-3.5 3v-3H2z"/></symbol>
+<symbol id="i-tag" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M2 2h5.5l6.5 6.5-5.5 5.5L2 7.5z"/><circle cx="5.2" cy="5.2" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-reload" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M13.5 8a5.5 5.5 0 11-1.6-3.9M13.5 1.5v3h-3"/></symbol>
+<symbol id="i-grid" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="9.5" y="1.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1.5" y="9.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="9.5" y="9.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</defs></svg>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header id="siteHeader">
+ <div class="head-in">
+  <a class="logo" href="./index.html" aria-label="Urdume Modelos — voltar ao site">
+   <svg class="logo-mark" aria-hidden="true"><use href="#brandMark"/></svg>
+   <svg class="logo-word" viewBox="0 0 274 48" role="img" aria-label="URDUME"><use href="#brandWord"/></svg>
+   <b class="tag">MODELOS</b>
+  </a>
+  <nav class="desk" aria-label="Navegação principal">
+   <a href="#modelos" data-nav="modelos"><b>01</b>Modelos</a>
+   <a href="#precos" data-nav="precos"><b>02</b>Preços</a>
+   <a href="#processo" data-nav="processo"><b>03</b>Processo</a>
+   <a href="./moldes.html" class="nav-ext">Moldes<svg class="ic"><use href="#i-up"/></svg></a>
+   <a href="./index.html" class="nav-ext">Site<svg class="ic"><use href="#i-up"/></svg></a>
+  </nav>
+  <a class="btn sm head-cta" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vi%20os%20modelos%20no%20site%20da%20Urdume%20e%20quero%20um%20parecido%20com%20a%20minha%20marca." target="_blank" rel="noopener">Pedir orçamento<svg class="ic"><use href="#i-arrow"/></svg></a>
+  <button class="burger" id="burgerBtn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+ </div>
+</header>
+
+<div class="mmenu" id="mobileMenu" aria-hidden="true">
+ <a class="big" href="#modelos" style="transition-delay:.05s"><b>01</b>Modelos</a>
+ <a class="big" href="#precos" style="transition-delay:.1s"><b>02</b>Preços</a>
+ <a class="big" href="#processo" style="transition-delay:.15s"><b>03</b>Processo</a>
+ <a class="big" href="./moldes.html" style="transition-delay:.2s"><b>04</b>Moldes</a>
+ <a class="big" href="./index.html" style="transition-delay:.25s"><b>05</b>Site</a>
+ <div class="mmenu-foot"><svg aria-hidden="true"><use href="#brandMark"/></svg><span>SÃO PAULO — BR</span><span data-clock>--:--:--</span></div>
+</div>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="v-hero" id="topo">
+ <div class="wrap">
+  <div class="hero-top fade-up">
+   <span>Ateliê de software · vitrine de modelos · v1.0</span>
+   <span><i class="dot"></i>07 demos navegáveis · <span data-clock>--:--:--</span> BRT</span>
+  </div>
+  <h1 class="fade-up d1">Modelos reais.<br><span class="h-outline">Mexa antes de pedir.</span></h1>
+  <div class="v-hero-grid">
+   <div class="fade-up d2">
+    <p class="v-hero-sub">Sete demos funcionando de verdade — <b>sites, sistemas e apps</b> — feitos pela mesma oficina que vai costurar o seu. Nada de print bonito que não vira site: abra em tela cheia, teste no celular, preencha o formulário. <b class="hi">Se um deles for a sua cara, a gente veste com a sua marca.</b></p>
+    <div class="v-hero-ctas">
+     <a class="btn" href="#modelos">Ver os 7 modelos<svg class="ic"><use href="#i-arrow"/></svg></a>
+     <a class="btn ghost" href="#precos">Preços e prazos<svg class="ic"><use href="#i-up"/></svg></a>
+    </div>
+    <p class="v-hero-note"><em>→</em> preço de tabela · site R$ 690 · sistema R$ 2.900 · app R$ 5.900 · tudo em SVG autoral, sem banco de imagens</p>
+   </div>
+   <aside class="v-bench fade-up d3" aria-label="O que tem na vitrine">
+    <div class="v-bench-head"><span>Ficha de bancada</span><span>07 demos</span></div>
+    <div class="v-bench-row">
+     <span class="v-bench-code" aria-hidden="true">A</span>
+     <div><b>Sites</b><small>clínica · restaurante · arquitetura</small></div>
+     <span class="v-bench-n">03</span>
+    </div>
+    <div class="v-bench-row">
+     <span class="v-bench-code" aria-hidden="true">B</span>
+     <div><b>Sistemas</b><small>clínica · ponto de venda</small></div>
+     <span class="v-bench-n">02</span>
+    </div>
+    <div class="v-bench-row">
+     <span class="v-bench-code" aria-hidden="true">C</span>
+     <div><b>Apps</b><small>treino · pedidos na mesa</small></div>
+     <span class="v-bench-n">02</span>
+    </div>
+    <div class="v-bench-foot"><span>HTML, CSS e JS puro</span><span><i></i>prévia ao vivo</span></div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<!-- ================= CATALOGO ================= -->
+<section class="v-sec v-ink" id="modelos">
+ <div class="wrap">
+  <div class="sec-head"><span class="l"><svg class="ic"><use href="#i-spark"/></svg>Vitrine · demos navegáveis</span><span class="r">07 peças · 3 categorias</span></div>
+  <h2>Abra. Mexa.<br>Se aproprie.</h2>
+  <p class="sec-intro">Cada card abaixo é uma página de verdade rodando ao vivo — não uma captura de tela. Clique na prévia para abrir o visualizador em tela cheia e alterne entre desktop, tablet e celular. O que você vê é o que a sua peça pode ser: mesma estrutura, sua marca, seus textos, seus preços.</p>
+
+  <div class="v-toolbar">
+   <div class="v-chips" id="kindChips" role="tablist" aria-label="Filtrar modelos por tipo"></div>
+   <span class="v-legend"><i></i>prévia ao vivo · carrega ao rolar</span>
+  </div>
+  <p class="v-count" id="modCount" aria-live="polite"></p>
+  <div class="v-grid" id="modGrid"></div>
+  <noscript>
+   <div class="v-empty"><b>Ative o JavaScript para ver as prévias</b>Os modelos continuam disponíveis para abrir direto: <a href="./modelos/clinica-viva.html" style="text-decoration:underline">Clínica Viva</a> · <a href="./modelos/brasa.html" style="text-decoration:underline">Brasa</a> · <a href="./modelos/estudio-norte.html" style="text-decoration:underline">Estúdio Norte</a> · <a href="./modelos/sistema-vitalis.html" style="text-decoration:underline">Vitalis</a> · <a href="./modelos/sistema-balcao.html" style="text-decoration:underline">Balcão</a> · <a href="./modelos/app-pulso.html" style="text-decoration:underline">Pulso</a> · <a href="./modelos/app-mesa.html" style="text-decoration:underline">Mesa</a></div>
+  </noscript>
+  <p class="v-note"><b>O modelo é o ponto de partida, não uma camisa de força.</b> Nome, logo, cores, textos, ilustrações, seções e integrações são adaptados ao seu negócio. O que muda é o prazo e o escopo — nunca o susto no preço.</p>
+ </div>
+</section>
+
+<!-- ================= PRECOS ================= -->
+<section class="v-sec v-paper" id="precos">
+ <div class="wrap">
+  <div class="sec-head"><span class="l"><svg class="ic"><use href="#i-tag"/></svg>Preços · tabela pública</span><span class="r">sem orçamento surpresa</span></div>
+  <h2>O modelo entra.<br>O preço não muda.</h2>
+  <p class="sec-intro">Adaptar um dos modelos custa o mesmo que a tabela da oficina: escopo fechado, prazo definido e valor combinado antes de tirar o molde do gancho. Parcelamento em 12x sem juros ou 5% de desconto à vista.</p>
+  <div class="v-plans">
+   <article class="v-plan">
+    <span class="v-plan-k">A · Sites e landing pages</span>
+    <h3>Primeiro Ponto</h3>
+    <div class="v-plan-price"><small>a partir de</small><b>R$ 690</b><span>12x de R$ 57,50</span></div>
+    <ul>
+     <li>Modelos: Clínica Viva, Brasa e Estúdio Norte</li>
+     <li>Até 5 seções · responsivo · formulário e WhatsApp</li>
+     <li>Publicação no seu domínio · prazo ~7 dias úteis</li>
+    </ul>
+    <div class="v-plan-actions">
+     <a class="btn dark sm" href="#modelos" data-goto-kind="site">Ver sites<svg class="ic"><use href="#i-arrow"/></svg></a>
+     <a class="btn ghost sm" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20um%20site%20a%20partir%20de%20um%20dos%20modelos%20da%20Urdume%20(Cl%C3%ADnica%20Viva%2C%20Brasa%20ou%20Est%C3%BAdio%20Norte).%20Pode%20me%20passar%20prazo%20e%20valor%3F" target="_blank" rel="noopener">Pedir orçamento</a>
+    </div>
+   </article>
+   <article class="v-plan">
+    <span class="v-plan-k">B · Sistemas sob medida</span>
+    <h3>Ponto Firme</h3>
+    <div class="v-plan-price"><small>a partir de</small><b>R$ 2.900</b><span>12x de R$ 241,67</span></div>
+    <ul>
+     <li>Modelos: Vitalis (clínicas) e Balcão (PDV)</li>
+     <li>Agenda, pacientes, caixa, estoque e financeiro</li>
+     <li>Login, permissões e banco de dados · prazo ~21 dias</li>
+    </ul>
+    <div class="v-plan-actions">
+     <a class="btn dark sm" href="#modelos" data-goto-kind="sistema">Ver sistemas<svg class="ic"><use href="#i-arrow"/></svg></a>
+     <a class="btn ghost sm" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20um%20sistema%20a%20partir%20de%20um%20dos%20modelos%20da%20Urdume%20(Vitalis%20ou%20Balc%C3%A3o).%20Pode%20me%20passar%20prazo%20e%20valor%3F" target="_blank" rel="noopener">Pedir orçamento</a>
+    </div>
+   </article>
+   <article class="v-plan">
+    <span class="v-plan-k">C · Apps para celular</span>
+    <h3>App sob medida</h3>
+    <div class="v-plan-price"><small>a partir de</small><b>R$ 5.900</b><span>12x de R$ 491,67</span></div>
+    <ul>
+     <li>Modelos: Pulso (treino) e Mesa (pedidos na mesa)</li>
+     <li>Instalável no celular · telas, navegação e dados</li>
+     <li>Publicação assistida na loja ou na web · prazo ~35 dias</li>
+    </ul>
+    <div class="v-plan-actions">
+     <a class="btn dark sm" href="#modelos" data-goto-kind="app">Ver apps<svg class="ic"><use href="#i-arrow"/></svg></a>
+     <a class="btn ghost sm" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20um%20app%20a%20partir%20de%20um%20dos%20modelos%20da%20Urdume%20(Pulso%20ou%20Mesa).%20Pode%20me%20passar%20prazo%20e%20valor%3F" target="_blank" rel="noopener">Pedir orçamento</a>
+    </div>
+   </article>
+  </div>
+  <div class="v-club">
+   <div>
+    <span class="v-club-k">Depois de publicar</span>
+    <h3>Clube Urdume · R$ 200/mês</h3>
+    <p>Para sites e landing pages: 2 alterações simples por mês (texto, foto, preço ou link — até 30 min cada), suporte no WhatsApp em dias úteis e backup diário. Sem fidelidade. Hospedagem e domínio são à parte, no seu nome.</p>
+   </div>
+   <a class="btn sm" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Clube%20Urdume%20(R%24%20200%2Fm%C3%AAs)." target="_blank" rel="noopener">Quero o Clube<svg class="ic"><use href="#i-arrow"/></svg></a>
+  </div>
+  <p class="v-fine"><b>Letra miúda:</b> valores de referência para o escopo padrão de cada plano, com escopo e prazo fechados por escrito antes de começar. Itens extras (seções, integrações, telas adicionais, logo, textos ou aula em vídeo) são orçados à parte, com valor à vista. O modelo escolhido não encarece a peça: o preço é o da tabela da oficina. Domínio .com.br fica no seu nome (~R$ 40/ano no Registro.br) e a hospedagem segue o servidor padrão da oficina, cobrada à parte.</p>
+ </div>
+</section>
+
+<!-- ================= PROCESSO ================= -->
+<section class="v-sec v-ink" id="processo">
+ <div class="wrap">
+  <div class="sec-head"><span class="l"><svg class="ic"><use href="#i-scissors"/></svg>Como funciona</span><span class="r">do clique ao seu domínio</span></div>
+  <h2>Do “gostei desse”<br>ao seu endereço.</h2>
+  <p class="sec-intro">Quatro passos simples, sem reunião interminável e sem termo técnico. Você acompanha tudo por um link privado antes de qualquer coisa ir ao ar.</p>
+  <div class="v-steps">
+   <article class="v-step">
+    <span class="v-step-n" aria-hidden="true">01</span>
+    <h3>Escolha e teste</h3>
+    <p>Abra as demos, mexa no celular e guarde o nome do modelo que mais agradou. Pode mandar mais de um — a gente ajuda a escolher pelo seu segmento.</p>
+    <small>sem custo · sem compromisso</small>
+   </article>
+   <article class="v-step">
+    <span class="v-step-n" aria-hidden="true">02</span>
+    <h3>Ajuste de molde</h3>
+    <p>Você manda logo, textos e cores. A gente fecha escopo, prazo e valor em até 1 dia útil, com a sua marca já aplicada na prévia.</p>
+    <small>escopo e preço em 1 dia útil</small>
+   </article>
+   <article class="v-step">
+    <span class="v-step-n" aria-hidden="true">03</span>
+    <h3>Costura e revisão</h3>
+    <p>Sua peça vai para um link privado. Você testa no computador e no celular, pede os ajustes que precisar e só aprova quando estiver do jeito certo.</p>
+    <small>prazo do plano · ~7, 21 ou 35 dias</small>
+   </article>
+   <article class="v-step">
+    <span class="v-step-n" aria-hidden="true">04</span>
+    <h3>No ar, no seu nome</h3>
+    <p>Publicamos no seu domínio e entregamos o código 100% seu, com a ficha técnica e 7 dias de garantia. Se quiser, o Clube cuida das alterações do dia a dia.</p>
+    <small>código seu · 7 dias de garantia</small>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="v-band" aria-label="Falar com a oficina">
+ <div class="wrap v-band-in">
+  <div>
+   <span class="v-band-k">Pronto pra sair do molde?</span>
+   <h2>Manda o modelo.<br>A gente veste.</h2>
+  </div>
+  <div class="v-band-actions">
+   <a class="btn dark" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vi%20os%20modelos%20no%20site%20da%20Urdume%20e%20quero%20um%20parecido%20com%20a%20minha%20marca." target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Falar no WhatsApp</a>
+   <a class="btn ghost" href="mailto:ola@urdume.dev">ola@urdume.dev</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="foot-logo">
+   <svg class="fm" viewBox="0 0 64 64" aria-hidden="true"><use href="#brandMark"/></svg>
+   <svg class="fw" viewBox="0 0 274 48" role="img" aria-label="URDUME"><use href="#brandWord"/></svg>
+   <small>MODELOS</small>
+  </div>
+  <div class="foot-grid">
+   <div class="foot-col">
+    <h5>Vitrine</h5>
+    <a href="#modelos" data-goto-kind="all">Todos os modelos</a>
+    <a href="#modelos" data-goto-kind="site">Sites · 3 modelos</a>
+    <a href="#modelos" data-goto-kind="sistema">Sistemas · 2 modelos</a>
+    <a href="#modelos" data-goto-kind="app">Apps · 2 modelos</a>
+   </div>
+   <div class="foot-col">
+    <h5>Na oficina</h5>
+    <a href="#precos">Preços e planos</a>
+    <a href="#processo">Como funciona</a>
+    <a href="./moldes.html">Moldes · 16 estilos</a>
+    <a href="./index.html">Site principal</a>
+   </div>
+   <div class="foot-col">
+    <h5>Fora da oficina</h5>
+    <a href="https://github.com/urdu-me" target="_blank" rel="noopener">GitHub <svg class="ic"><use href="#i-up"/></svg></a>
+    <a href="https://www.linkedin.com/company/urdume-atelier" target="_blank" rel="noopener">LinkedIn <svg class="ic"><use href="#i-up"/></svg></a>
+    <a href="https://www.instagram.com/urdume.atelier" target="_blank" rel="noopener">Instagram <svg class="ic"><use href="#i-up"/></svg></a>
+    <a href="mailto:ola@urdume.dev">ola@urdume.dev</a>
+   </div>
+   <div class="foot-col">
+    <h5>A oficina</h5>
+    <p>Rua dos Tecelões, 128<br>São Paulo — BR</p>
+    <p>-23.5505, -46.6333</p>
+    <p><b data-clock>--:--:--</b> BRT · oficina aberta</p>
+    <a href="./index.html">Falar com a oficina <svg class="ic"><use href="#i-up"/></svg></a>
+   </div>
+  </div>
+  <div class="cutline" style="margin-bottom:26px"><svg class="ic"><use href="#i-scissors"/></svg></div>
+  <div class="foot-bar">
+   <span>© 2026 Urdume — ateliê de software · vitrine de modelos v1.0</span>
+   <span>Modelo é nosso. A peça é sua.</span>
+  </div>
+ </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="Voltar ao topo"><svg class="ic"><use href="#i-arrow"/></svg>TOPO</button>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- ================= VISUALIZADOR ================= -->
+<div class="vmodal" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle" aria-describedby="vDesc">
+ <div class="vmodal-scrim" data-close></div>
+ <div class="v-panel">
+  <div class="v-bar">
+   <div class="v-title">
+    <small id="vKicker">Modelo</small>
+    <h3 id="vTitle">—</h3>
+   </div>
+   <div class="v-tools">
+    <div class="v-dev" role="group" aria-label="Tamanho de visualização">
+     <button type="button" data-dev="desk" aria-pressed="true" title="Desktop"><svg class="ic"><use href="#i-desk"/></svg>Desktop</button>
+     <button type="button" data-dev="tab" aria-pressed="false" title="Tablet"><svg class="ic"><use href="#i-tab"/></svg>Tablet</button>
+     <button type="button" data-dev="mob" aria-pressed="false" title="Celular"><svg class="ic"><use href="#i-mob"/></svg>Celular</button>
+    </div>
+    <button class="v-icon" type="button" id="vReload" aria-label="Recarregar demonstração" title="Recarregar"><svg class="ic"><use href="#i-reload"/></svg></button>
+    <button class="v-close" type="button" id="vClose" data-close aria-label="Fechar visualizador">Fechar<svg class="ic"><use href="#i-x"/></svg></button>
+   </div>
+  </div>
+  <div class="v-stage" id="vStage">
+   <div class="v-device" id="vDevice" data-dev="desk">
+    <iframe id="vFrame" title="Demonstração do modelo" src="about:blank"></iframe>
+   </div>
+  </div>
+  <div class="v-foot">
+   <p id="vDesc">—</p>
+   <div class="v-actions">
+    <a class="btn ghost sm" id="vOpen" href="#" target="_blank" rel="noopener">Abrir em nova aba<svg class="ic"><use href="#i-up"/></svg></a>
+    <a class="btn sm" id="vZap" href="https://wa.me/5511999999999" target="_blank" rel="noopener">Quero um assim<svg class="ic"><use href="#i-arrow"/></svg></a>
+   </div>
+  </div>
+ </div>
+</div>
+
+<script src="./scripts/modelos.js?v=20261227a" defer></script>
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23EAE4D6'/%3E%3Cpath d='M10 24V10h12v14h-4v-6h-4v6z' fill='%231C1A16'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estúdio Norte — Arquitetura & Interiores</title>
+<meta name="description" content="Estúdio Norte: arquitetura e interiores em Porto Alegre. Projetos residenciais e comerciais com atenção ao lugar, à luz e ao tempo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F0EA;--paper2:#E7E3D9;--ink:#161613;--mut:#6F6C61;--olive:#62604A;--clay:#B0603A;
+  --line:rgba(22,22,19,.16);--disp:'Instrument Serif',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.mono{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;background:var(--ink);color:var(--paper);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:.22s;border-radius:1px}
+.btn:hover{background:var(--clay)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:40;border-bottom:1px solid transparent;transition:.3s}
+header.solid{background:rgba(242,240,234,.92);backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;gap:34px;height:82px}
+.logo{display:flex;align-items:baseline;gap:9px;font-weight:700;letter-spacing:.16em;font-size:14px;text-transform:uppercase}
+.logo b{font-family:var(--disp);font-weight:400;font-size:25px;letter-spacing:.02em;text-transform:none;line-height:1}
+.logo span{font-size:8.5px;letter-spacing:.24em;color:var(--mut);font-weight:600}
+.nav-links{display:flex;gap:30px;margin-left:auto;font-size:12px;font-weight:500;letter-spacing:.06em;color:#3D3C35}
+.nav-links a{position:relative;padding:5px 0}
+.nav-links a::after{content:'';position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--clay);transition:right .25s}
+.nav-links a:hover::after{right:0}
+.nav .btn{padding:11px 20px;font-size:10.5px}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);position:relative}
+.burger i{position:absolute;left:12px;right:12px;height:1.5px;background:var(--ink);transition:.25s}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:24px}
+.burger.on i:nth-child(1){top:20px;transform:rotate(45deg)}
+.burger.on i:nth-child(2){top:20px;transform:rotate(-45deg)}
+.mnav{display:none;position:fixed;inset:82px 0 auto 0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 32px 24px;flex-direction:column;z-index:39}
+.mnav.open{display:flex}
+.mnav a{padding:13px 0;border-bottom:1px dashed var(--line);font-weight:600;font-size:14px}
+
+/* hero */
+.hero{padding:150px 0 60px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:end}
+.hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(62px,10.4vw,150px);line-height:.86;letter-spacing:-.03em;margin:24px 0 0}
+.hero h1 em{font-style:italic;color:var(--clay)}
+.hero-bottom{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:end;margin-top:36px}
+.hero p{font-size:16.5px;color:#3F3D35;max-width:44ch}
+.hero-meta{display:flex;gap:30px;flex-wrap:wrap;font-family:var(--disp);font-size:23px;color:var(--ink)}
+.hero-meta span{display:flex;flex-direction:column;line-height:1.1}
+.hero-meta small{font-family:var(--sans);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:5px;font-weight:600}
+.hero-art{border:1px solid var(--line);background:var(--paper2);overflow:hidden}
+.hero-art svg{width:100%;height:auto;display:block}
+.hero-bar{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:44px;padding-top:16px;border-top:1px solid var(--ink);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.hero-bar b{color:var(--ink);font-weight:600}
+
+/* sections */
+.sec{padding:96px 0;position:relative}
+.sec-head{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap;margin-bottom:40px;padding-bottom:18px;border-bottom:1px solid var(--ink)}
+.sec-head h2{font-family:var(--disp);font-weight:400;font-size:clamp(40px,5.6vw,74px);line-height:.95;letter-spacing:-.02em;max-width:14ch}
+.sec-head h2 em{font-style:italic;color:var(--clay)}
+.sec-head p{color:var(--mut);font-size:14px;max-width:36ch}
+
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.fchip{padding:9px 18px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#454339;transition:.2s}
+.fchip:hover{border-color:var(--ink)}
+.fchip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.proj-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:28px 24px}
+.proj{grid-column:span 4;cursor:pointer;background:none;text-align:left;padding:0;color:inherit;transition:transform .25s}
+.proj.wide{grid-column:span 6}
+.proj:hover{transform:translateY(-4px)}
+.proj-art{aspect-ratio:4/3;overflow:hidden;background:var(--paper2);border:1px solid var(--line);position:relative}
+.proj-art svg{width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.proj:hover .proj-art svg{transform:scale(1.045)}
+.proj-art .cat{position:absolute;top:12px;left:12px;background:var(--paper);padding:5px 10px;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line)}
+.proj-meta{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding-top:13px}
+.proj h3{font-family:var(--disp);font-weight:400;font-size:26px;letter-spacing:-.01em;line-height:1.05}
+.proj .loc{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:5px;display:block}
+.proj .yr{font-family:var(--disp);font-size:19px;color:var(--clay);white-space:nowrap}
+.proj p{font-size:13px;color:var(--mut);margin-top:8px;max-width:44ch}
+
+/* estudio */
+.est{background:var(--ink);color:var(--paper);border-radius:2px;padding:70px 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative;overflow:hidden}
+.est .mono{color:#B9B5A4}
+.est h2{font-family:var(--disp);font-weight:400;font-size:clamp(38px,4.8vw,64px);line-height:.98;letter-spacing:-.02em;margin:16px 0 22px}
+.est h2 em{font-style:italic;color:#D8A27E}
+.est p{color:rgba(242,240,234,.72);font-size:15.5px;max-width:46ch;margin-bottom:16px}
+.est-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(242,240,234,.18);border:1px solid rgba(242,240,234,.18);margin-top:30px}
+.est-nums div{background:var(--ink);padding:18px 16px}
+.est-nums b{font-family:var(--disp);font-size:40px;font-weight:400;line-height:1;color:#D8A27E;display:block}
+.est-nums span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,240,234,.6);display:block;margin-top:7px}
+.est-art{border:1px solid rgba(242,240,234,.2);background:#1F1F1B}
+.est-art svg{width:100%;height:auto}
+
+/* processo */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.step{background:var(--paper);padding:30px 26px 34px;display:flex;flex-direction:column;gap:12px}
+.step .num{font-family:var(--disp);font-size:46px;line-height:1;color:var(--clay)}
+.step h3{font-family:var(--disp);font-size:26px;font-weight:400;letter-spacing:-.01em}
+.step p{font-size:13.5px;color:var(--mut);flex:1}
+.step .tag{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);font-weight:700}
+
+/* contato */
+.contato{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cont-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.cont-grid h2{font-family:var(--disp);font-weight:400;font-size:clamp(46px,6.4vw,88px);line-height:.9;letter-spacing:-.025em;margin:16px 0 22px}
+.cont-grid h2 em{font-style:italic;color:var(--clay)}
+.cont-grid .lead{font-size:16px;color:#3F3D35;max-width:42ch;margin-bottom:28px}
+.cont-info{display:grid;gap:14px;font-size:14px}
+.cont-info div{display:flex;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
+.cont-info span{color:var(--mut);min-width:92px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding-top:2px}
+.form{background:var(--paper);border:1px solid var(--line);padding:34px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.field label{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#454339}
+.field input,.field select,.field textarea{background:transparent;border:0;border-bottom:1.5px solid rgba(22,22,19,.28);padding:10px 2px;font:inherit;font-size:15px;color:var(--ink);border-radius:0;transition:border-color .2s}
+.field textarea{resize:vertical;min-height:84px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-bottom-color:var(--clay)}
+.field.err input,.field.err select,.field.err textarea{border-bottom-color:#B0432B}
+.field .msg{display:none;font-size:11px;color:#B0432B}
+.field.err .msg{display:block}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form .btn{width:100%;justify-content:center;margin-top:8px}
+.form-note{font-size:11px;color:var(--mut);margin-top:12px}
+.ok{display:none}
+.ok.show{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ok .big{font-family:var(--disp);font-size:44px;line-height:1;margin:10px 0 12px}
+.ok p{color:var(--mut);font-size:14px;margin-bottom:18px}
+.ok .sum{border:1px dashed var(--line);padding:16px 18px;font-size:13.5px;display:grid;gap:7px;margin-bottom:18px}
+.ok .sum div{display:flex;justify-content:space-between;gap:16px}
+.ok .sum span{color:var(--mut)}
+
+/* footer */
+footer{padding:52px 0 26px;background:var(--ink);color:rgba(242,240,234,.74)}
+.foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start;padding-bottom:34px;border-bottom:1px solid rgba(242,240,234,.16)}
+.foot .fl b{font-family:var(--disp);font-weight:400;font-size:34px;color:var(--paper);display:block;letter-spacing:.02em}
+.foot .fl span{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#B9B5A4}
+.foot-links{display:flex;gap:26px;flex-wrap:wrap;font-size:12px;letter-spacing:.06em}
+.foot-links a:hover{color:var(--paper)}
+.foot-bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;font-size:10.5px;letter-spacing:.08em;color:rgba(242,240,234,.48)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:24px}
+.lb.open{display:grid}
+.lb-scrim{position:absolute;inset:0;background:rgba(16,16,13,.78);backdrop-filter:blur(6px)}
+.lb-panel{position:relative;background:var(--paper);max-width:980px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1.2fr .8fr;box-shadow:0 40px 90px -30px rgba(0,0,0,.7)}
+.lb-art{background:var(--paper2);min-height:360px}
+.lb-art svg{width:100%;height:100%;min-height:360px}
+.lb-info{padding:34px 32px;display:flex;flex-direction:column;gap:12px}
+.lb-info .mono{color:var(--clay)}
+.lb-info h3{font-family:var(--disp);font-weight:400;font-size:40px;line-height:1;letter-spacing:-.02em}
+.lb-info p{font-size:14px;color:#454339}
+.lb-facts{display:grid;gap:8px;margin-top:8px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px}
+.lb-facts div{display:flex;justify-content:space-between;gap:14px}
+.lb-facts span{color:var(--mut);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding-top:2px}
+.lb-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;z-index:2}
+.lb-close svg{width:15px;height:15px}
+.lb .btn{margin-top:auto;justify-content:center}
+.demo-tag{position:fixed;left:16px;bottom:16px;z-index:60;background:rgba(22,22,19,.88);color:var(--paper);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px;pointer-events:none}
+@media(max-width:1020px){
+  .nav-links{display:none}.burger{display:block;margin-left:auto}.nav .btn{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{max-width:560px}
+  .est,.cont-grid{grid-template-columns:1fr}
+  .est{padding:44px 32px}
+  .steps{grid-template-columns:1fr 1fr}
+  .proj,.proj.wide{grid-column:span 6}
+  .lb-panel{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .wrap{padding:0 20px}
+  .sec{padding:68px 0}
+  .hero{padding-top:120px}
+  .hero-bottom{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .proj,.proj.wide{grid-column:span 12}
+  .frow{grid-template-columns:1fr}
+  .form{padding:24px}
+  .est-nums{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ar" viewBox="0 0 16 16"><path d="M2 8h11M9 3.5L13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="x" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+
+<symbol id="hero-arch" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="480" fill="#DDD6C6"/>
+  <circle cx="452" cy="112" r="74" fill="#C97B52"/>
+  <rect x="0" y="396" width="600" height="84" fill="#B9AE98"/>
+  <g fill="#F2F0EA">
+    <path d="M70 396V206a96 96 0 01192 0v190z"/>
+    <path d="M262 396V206a96 96 0 01192 0v190z" opacity=".92"/>
+  </g>
+  <g fill="#161613">
+    <path d="M104 396V222a62 62 0 01124 0v174z"/>
+    <path d="M296 396V222a62 62 0 01124 0v174z"/>
+  </g>
+  <path d="M104 330h124v66H104zM296 330h124v66H296z" fill="#2C2C27"/>
+  <g fill="#62604A"><rect x="454" y="250" width="18" height="146"/><rect x="508" y="286" width="14" height="110"/></g>
+  <g fill="#DDD6C6"><ellipse cx="463" cy="222" rx="34" ry="40"/><ellipse cx="515" cy="262" rx="26" ry="30"/></g>
+  <g stroke="#161613" stroke-width="2" opacity=".4"><path d="M0 446h600"/><path d="M0 466h600"/></g>
+  <g fill="#F2F0EA" opacity=".55"><rect x="128" y="236" width="20" height="70"/><rect x="320" y="236" width="20" height="70"/></g>
+</symbol>
+
+<!-- projects -->
+<symbol id="p-casa" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="300" fill="#D9D2C1"/>
+  <circle cx="320" cy="70" r="42" fill="#C97B52" opacity=".85"/>
+  <rect x="0" y="232" width="400" height="68" fill="#B5AA93"/>
+  <path d="M64 232V128l108-52 108 52v104z" fill="#F2F0EA"/>
+  <path d="M64 128l108-52 108 52v10H64z" fill="#3B3A33"/>
+  <rect x="112" y="150" width="52" height="82" fill="#2B2B26"/>
+  <rect x="184" y="150" width="52" height="82" fill="#2B2B26"/>
+  <g fill="#D9D2C1"><rect x="122" y="160" width="14" height="30"/><rect x="194" y="160" width="14" height="30"/></g>
+  <rect x="250" y="190" width="82" height="42" fill="#F2F0EA"/>
+  <rect x="262" y="202" width="58" height="30" fill="#62604A"/>
+  <g fill="#3B3A33"><rect x="30" y="196" width="8" height="36"/><ellipse cx="34" cy="180" rx="30" ry="34"/></g>
+  <path d="M0 276h400" stroke="#F2F0EA" stroke-width="3" opacity=".5"/>
+</symbol>
+<symbol id="p-arco" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="300" fill="#CBB9A2"/>
+  <rect x="0" y="246" width="400" height="54" fill="#A9927A"/>
+  <g fill="#EADFCB"><path d="M40 246V126a64 64 0 01128 0v120z"/><path d="M152 246V126a64 64 0 01128 0v120z"/><path d="M264 246V126a64 64 0 01128 0v120z"/></g>
+  <g fill="#6D4B38"><path d="M68 246V134a36 36 0 0172 0v112z"/><path d="M180 246V134a36 36 0 0172 0v112z"/><path d="M292 246V134a36 36 0 0172 0v112z"/></g>
+  <path d="M100 168h8v78h-8zM212 168h8v78h-8z" fill="#EADFCB" opacity=".5"/>
+  <g fill="#B0603A"><circle cx="120" cy="214" r="12"/><rect x="118" y="226" width="4" height="20"/></g>
+  <g stroke="#6D4B38" stroke-width="2" opacity=".35"><path d="M0 262h400"/><path d="M0 278h400"/></g>
+</symbol>
+<symbol id="p-escada" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="300" fill="#E4DED1"/>
+  <rect x="0" y="0" width="170" height="300" fill="#C9C1B0"/>
+  <path d="M170 300V210h46v-36h46v-36h46v-36h46v-36h46V0H170z" fill="#F2F0EA" stroke="#161613" stroke-width="2"/>
+  <path d="M170 300V210h46v-36h46v-36h46v-36h46v-36h46" fill="none" stroke="#161613" stroke-width="4"/>
+  <circle cx="88" cy="96" r="44" fill="#C97B52"/>
+  <g fill="#161613" opacity=".85"><rect x="60" y="160" width="56" height="140"/></g>
+  <g fill="#62604A"><rect x="76" y="128" width="6" height="32"/><ellipse cx="79" cy="118" rx="20" ry="24"/></g>
+  <g stroke="#B0603A" stroke-width="3" fill="none"><path d="M240 122l26-40M252 122l26-40"/></g>
+  <path d="M0 300h400v-22H0z" fill="#A9927A"/>
+</symbol>
+<symbol id="p-colunata" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="300" fill="#D6D6CE"/>
+  <rect x="0" y="232" width="400" height="68" fill="#9D9C8C"/>
+  <rect x="48" y="52" width="304" height="180" fill="#F2F0EA"/>
+  <rect x="48" y="52" width="304" height="24" fill="#3B3A33"/>
+  <g fill="#2B2B26"><rect x="66" y="86" width="24" height="146"/><rect x="112" y="86" width="24" height="146"/><rect x="158" y="86" width="24" height="146"/><rect x="204" y="86" width="24" height="146"/><rect x="250" y="86" width="24" height="146"/><rect x="296" y="86" width="24" height="146"/></g>
+  <g fill="#C97B52" opacity=".9"><rect x="140" y="122" width="108" height="110"/></g>
+  <g fill="#F2F0EA" opacity=".7"><rect x="152" y="134" width="30" height="86"/><rect x="206" y="134" width="30" height="86"/></g>
+  <g fill="#62604A"><circle cx="36" cy="196" r="20"/><rect x="33" y="206" width="6" height="26"/></g>
+  <path d="M0 258h400" stroke="#F2F0EA" stroke-width="2" opacity=".5"/>
+</symbol>
+<symbol id="p-janela" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="300" fill="#E9E2D4"/>
+  <rect x="0" y="238" width="400" height="62" fill="#B9A48A"/>
+  <rect x="58" y="42" width="200" height="170" fill="#F2F0EA" stroke="#3B3A33" stroke-width="4"/>
+  <rect x="70" y="54" width="176" height="146" fill="#C6D0C3"/>
+  <g fill="#8FA08E"><ellipse cx="238" cy="150" rx="42" ry="26"/><ellipse cx="130" cy="196" rx="80" ry="28"/></g>
+  <circle cx="120" cy="96" r="22" fill="#E4B36B"/>
+  <path d="M58 42l200 170H58z" fill="#F2F0EA" opacity=".24"/>
+  <rect x="278" y="128" width="92" height="110" fill="#3B3A33"/>
+  <rect x="290" y="142" width="68" height="82" fill="#62604A"/>
+  <g fill="#B0603A"><rect x="60" y="212" width="46" height="34"/></g>
+  <g fill="#3B3A33"><rect x="46" y="204" width="12" height="70"/><rect x="56" y="168" width="6" height="40"/><ellipse cx="62" cy="150" rx="26" ry="30"/><ellipse cx="40" cy="172" rx="18" ry="22"/></g>
+  <g stroke="#161613" stroke-width="3" fill="none" opacity=".5"><path d="M258 212l40 26M258 186l40 26"/></g>
+</symbol>
+<symbol id="p-planta" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="300" fill="#EDE8DC"/>
+  <g stroke="#161613" stroke-width="3" fill="none"><path d="M50 50h300v200H50z"/><path d="M180 50v92M50 142h130M222 166h128M222 166v84M222 208h128M96 142v108M96 230h60"/></g>
+  <g stroke="#161613" stroke-width="1.5" opacity=".55"><path d="M62 62h106v68H62zM234 178h104v62H234z"/></g>
+  <g fill="#C97B52" opacity=".85"><rect x="80" y="80" width="46" height="30" rx="3"/><rect x="256" y="196" width="58" height="26" rx="3"/></g>
+  <g fill="#62604A"><circle cx="146" cy="212" r="16"/><rect x="141" y="196" width="10" height="36" rx="3"/></g>
+  <g stroke="#B0603A" stroke-width="2" fill="none"><circle cx="330" cy="80" r="18"/><path d="M330 62v36M312 80h36"/></g>
+  <g fill="#161613" font-family="Inter Tight,sans-serif" font-size="8" letter-spacing="2"><text x="66" y="40">PLANTA BAIXA · 1:100</text></g>
+</symbol>
+<symbol id="p-hall" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="300" fill="#D8D0BE"/>
+  <rect x="0" y="220" width="400" height="80" fill="#A8947C"/>
+  <path d="M0 220L200 120l200 100z" fill="#EFE9DB"/>
+  <rect x="170" y="60" width="60" height="120" fill="#3B3A33"/>
+  <rect x="182" y="74" width="36" height="92" fill="#C97B52"/>
+  <g fill="#2B2B26"><rect x="40" y="190" width="90" height="30" rx="8"/><rect x="270" y="190" width="90" height="30" rx="8"/></g>
+  <g fill="#62604A"><rect x="60" y="160" width="10" height="30"/><rect x="300" y="160" width="10" height="30"/></g>
+  <g fill="none" stroke="#161613" stroke-width="2" opacity=".4"><path d="M120 220l80-50 80 50"/></g>
+  <circle cx="200" cy="58" r="26" fill="#E4B36B" opacity=".85"/>
+  <g fill="#EFE9DB"><rect x="124" y="24" width="8" height="14"/><rect x="268" y="24" width="8" height="14"/></g>
+</symbol>
+</defs></svg>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#topo" aria-label="Estúdio Norte — início"><b>Estúdio Norte</b><span>ARQ · INTERIORES</span></a>
+    <nav class="nav-links" aria-label="Navegação">
+      <a href="#projetos">Projetos</a><a href="#estudio">Estúdio</a><a href="#processo">Processo</a><a href="#contato">Contato</a>
+    </nav>
+    <a class="btn" href="#contato">Fale com a gente</a>
+    <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+  <div class="mnav" id="mnav">
+    <a href="#projetos">Projetos</a><a href="#estudio">Estúdio</a><a href="#processo">Processo</a><a href="#contato">Contato</a>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="mono">Arquitetura &amp; interiores · Porto Alegre</span>
+        <h1>Espaços<br>que <em>ficam.</em></h1>
+        <div class="hero-bottom">
+          <p>Projetamos casas, comércios e interiores a partir do que já existe: a luz, o terreno, a rotina de quem vai viver ali.</p>
+          <div class="hero-meta">
+            <span><small>Desde</small>2014</span>
+            <span><small>Projetos</small>48</span>
+            <span><small>Prêmios</small>03</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 600 480" role="img" aria-label="Ilustração de pórticos em arco sob o sol"><use href="#hero-arch"/></svg>
+      </div>
+    </div>
+    <div class="hero-bar">
+      <span><b>Residencial</b> · <b>Comercial</b> · <b>Interiores</b> · <b>Reforma</b></span>
+      <span>CAU/RS 128.442 · <b>agenda aberta para 2026</b></span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projetos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="mono">01 — Projetos selecionados</span><h2>O lugar <em>manda</em> no projeto.</h2></div>
+      <p>Cada obra começa por uma leitura atenta do entorno. Clique em um projeto para ver a ficha.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrar projetos">
+      <button class="fchip on" type="button" data-cat="todos">Todos · 7</button>
+      <button class="fchip" type="button" data-cat="residencial">Residencial · 4</button>
+      <button class="fchip" type="button" data-cat="comercial">Comercial · 2</button>
+      <button class="fchip" type="button" data-cat="interiores">Interiores · 1</button>
+    </div>
+    <div class="proj-grid" id="projGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="estudio" style="padding-top:20px">
+  <div class="wrap">
+    <div class="est">
+      <div>
+        <span class="mono">02 — O estúdio</span>
+        <h2>Poucos projetos<br>por ano. <em>Só os que a gente faria de novo.</em></h2>
+        <p>O Estúdio Norte nasceu em 2014, num sobrado na Cidade Baixa. Somos seis pessoas entre arquitetos e designers de interiores, e trabalhamos em no máximo oito obras por ano para acompanhar cada uma de perto.</p>
+        <p>Acreditamos que boa arquitetura não é a que aparece na foto: é a que resolve o dia a dia de quem entra e fica. Por isso nossas plantas nascem junto com o orçamento e a conversa com quem vai construir.</p>
+        <div class="est-nums">
+          <div><b>48</b><span>projetos entregues</span></div>
+          <div><b>11</b><span>anos de estúdio</span></div>
+          <div><b>8</b><span>obras por ano</span></div>
+        </div>
+      </div>
+      <div class="est-art">
+        <svg viewBox="0 0 460 420" role="img" aria-label="Ilustração de uma sala de estar com janela ampla e poltrona">
+          <rect width="460" height="420" fill="#1F1F1B"/>
+          <rect x="0" y="310" width="460" height="110" fill="#2C2B25"/>
+          <rect x="44" y="48" width="240" height="200" fill="#D8D0BE"/>
+          <g stroke="#1F1F1B" stroke-width="6"><path d="M164 48v200M44 148h240"/></g>
+          <circle cx="222" cy="100" r="30" fill="#C97B52"/>
+          <path d="M44 210c40-34 78-34 118-10 30-22 68-20 122 10v48H44z" fill="#8A9078"/>
+          <rect x="318" y="150" width="10" height="180" fill="#B0603A"/>
+          <path d="M286 150h74l-12 44h-50z" fill="#D8A27E"/>
+          <g fill="#3B3A33"><rect x="300" y="70" width="26" height="48"/><rect x="334" y="70" width="26" height="48"/></g>
+          <g fill="#D8D0BE"><rect x="306" y="78" width="14" height="32"/><rect x="340" y="78" width="14" height="32"/></g>
+          <rect x="60" y="300" width="170" height="60" rx="10" fill="#5E5C4A"/>
+          <rect x="48" y="316" width="34" height="70" rx="8" fill="#6D6B57"/>
+          <rect x="208" y="316" width="34" height="70" rx="8" fill="#6D6B57"/>
+          <g fill="#C97B52"><rect x="254" y="330" width="44" height="34" rx="4"/></g>
+          <g stroke="#D8D0BE" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M74 226c-8-22 6-34-2-56M108 226c-8-22 6-34-2-56M142 226c-8-22 6-34-2-56"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="processo" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="mono">03 — Como trabalhamos</span><h2>Do primeiro café à <em>entrega.</em></h2></div>
+      <p>Um processo claro, com etapas definidas e você acompanhando cada uma.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="num">01</span><span class="tag">Escuta</span><h3>Visita &amp; briefing</h3><p>Vamos ao terreno ou ao imóvel, conversamos sobre rotina, orçamento e desejos. Nada é desenhado antes disso.</p></div>
+      <div class="step"><span class="num">02</span><span class="tag">Estudo</span><h3>Estudo preliminar</h3><p>Implantação, volumes e fluxos. Até três caminhos diferentes para você escolher — com prós e contras na mesa.</p></div>
+      <div class="step"><span class="num">03</span><span class="tag">Detalhe</span><h3>Projeto executivo</h3><p>Plantas, cortes, detalhamentos e compatibilização com estrutura e instalações. Pronto para orçar e construir.</p></div>
+      <div class="step"><span class="num">04</span><span class="tag">Obra</span><h3>Acompanhamento</h3><p>Visitas técnicas e resposta rápida à construtora. O projeto não termina no papel — acompanhamos até a chave girar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contato" id="contato">
+  <div class="wrap cont-grid">
+    <div>
+      <span class="mono">04 — Contato</span>
+      <h2>Vamos desenhar<br>o seu <em>lugar?</em></h2>
+      <p class="lead">Conte um pouco sobre o terreno, o imóvel ou a reforma que você tem em mente. Respondemos em até 2 dias úteis para marcar uma conversa.</p>
+      <div class="cont-info">
+        <div><span>Estúdio</span><p>Rua da República, 312 · Cidade Baixa<br>Porto Alegre — RS</p></div>
+        <div><span>E-mail</span><p>oi@estudionorte.arq.br</p></div>
+        <div><span>Telefone</span><p>(51) 3228-9014</p></div>
+        <div><span>Horário</span><p>Seg a sex · 9h às 18h</p></div>
+      </div>
+    </div>
+    <div class="form">
+      <form id="contForm" novalidate>
+        <div class="frow">
+          <div class="field" id="fNome"><label for="cNome">Nome *</label><input id="cNome" type="text" autocomplete="name" placeholder="Como te chamamos?"><span class="msg">Informe seu nome.</span></div>
+          <div class="field" id="fEmail"><label for="cEmail">E-mail *</label><input id="cEmail" type="email" autocomplete="email" placeholder="voce@email.com"><span class="msg">Informe um e-mail válido.</span></div>
+        </div>
+        <div class="frow">
+          <div class="field" id="fTipo"><label for="cTipo">Tipo de projeto *</label>
+            <select id="cTipo"><option value="">Escolha</option><option>Residencial — casa nova</option><option>Residencial — reforma</option><option>Comercial</option><option>Interiores</option><option>Outro</option></select>
+            <span class="msg">Selecione o tipo de projeto.</span>
+          </div>
+          <div class="field"><label for="cCidade">Cidade</label><input id="cCidade" type="text" placeholder="Porto Alegre e região"></div>
+        </div>
+        <div class="field" id="fMsg"><label for="cMsg">Conte sobre o projeto *</label><textarea id="cMsg" rows="4" placeholder="Ex.: terreno de 300 m², casa para uma família com dois filhos…"></textarea><span class="msg">Escreva um pouco mais (mínimo 10 caracteres).</span></div>
+        <button class="btn" type="submit">Enviar mensagem <svg width="15" height="15"><use href="#ar"/></svg></button>
+        <p class="form-note">Seus dados são usados apenas para responder a este contato.</p>
+      </form>
+      <div class="ok" id="contOk" role="status" aria-live="polite">
+        <span class="mono" style="color:var(--clay)">Mensagem recebida</span>
+        <div class="big">Até breve.</div>
+        <p>Obrigado pelo contato. Retornamos em até 2 dias úteis no e-mail informado para marcar nossa primeira conversa.</p>
+        <div class="sum" id="contSum"></div>
+        <button class="btn ghost" id="contAgain" type="button">Enviar outra mensagem</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="fl"><b>Estúdio Norte</b><span>Arquitetura &amp; Interiores · Porto Alegre</span></div>
+      <div class="foot-links"><a href="#projetos">Projetos</a><a href="#estudio">Estúdio</a><a href="#processo">Processo</a><a href="#contato">Contato</a></div>
+      <div class="foot-links"><a href="#topo">Voltar ao topo ↑</a></div>
+    </div>
+    <div class="foot-bar"><span>© 2026 Estúdio Norte Arquitetura · CAU/RS 128.442</span><span>Modelo demonstrativo · URDUME</span></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lb-scrim" data-close></div>
+  <div class="lb-panel">
+    <button class="lb-close" type="button" data-close aria-label="Fechar"><svg><use href="#x"/></svg></button>
+    <div class="lb-art" id="lbArt"></div>
+    <div class="lb-info">
+      <span class="mono" id="lbCat"></span>
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
+      <div class="lb-facts" id="lbFacts"></div>
+      <a class="btn" href="#contato" id="lbCta">Quero um projeto assim <svg width="15" height="15"><use href="#ar"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<div class="demo-tag">Modelo URDUME · Estúdio Norte</div>
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var hdr=$('#hdr');
+  var onScroll=function(){hdr.classList.toggle('solid',window.scrollY>30)};
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  $('#burger').addEventListener('click',function(){var o=this.classList.toggle('on');$('#mnav').classList.toggle('open',o);this.setAttribute('aria-expanded',o)});
+  $$('#mnav a').forEach(function(a){a.addEventListener('click',function(){$('#burger').classList.remove('on');$('#mnav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')})});
+
+  var PROJ=[
+    {t:'Casa Mangueira',loc:'Viamão · RS',yr:'2025',cat:'residencial',art:'p-casa',desc:'Casa térrea em L abraçando uma mangueira centenária. Telhado de uma água, varanda contínua e aberturas voltadas para o pátio.',area:'210 m²',ano:'2025',wide:true,f:[['Programa','3 quartos + ateliê'],['Estrutura','Alvenaria e madeira'],['Status','Entregue']]},
+    {t:'Café República',loc:'Cidade Baixa · POA',yr:'2024',cat:'comercial',art:'p-colunata',desc:'Reforma de um prédio dos anos 40 para café e padaria. A fachada original foi restaurada e o salão ganhou uma claraboia corrida.',area:'140 m²',ano:'2024',f:[['Programa','Café, padaria e mezanino'],['Intervenção','Restauro de fachada'],['Status','Entregue']]},
+    {t:'Casa do Arco',loc:'Bela Vista · POA',yr:'2024',cat:'residencial',art:'p-arco',desc:'Uma sequência de pórticos em arco organiza a passagem entre a rua e o jardim interno, dilatando a sensação de profundidade do lote estreito.',area:'180 m²',ano:'2024',f:[['Programa','2 suítes e escritório'],['Destaque','Galeria de arcos'],['Status','Entregue']]},
+    {t:'Escada & Luz',loc:'Montenegro · RS',yr:'2023',cat:'residencial',art:'p-escada',desc:'Circulação vertical como protagonista: escada em concreto aparente sob um rasgo de luz que atravessa os três pavimentos.',area:'260 m²',ano:'2023',f:[['Programa','Casa em 3 pavimentos'],['Destaque','Poço de luz central'],['Status','Entregue']]},
+    {t:'Casa Janela',loc:'Capão da Canoa · RS',yr:'2023',cat:'residencial',art:'p-janela',desc:'Um único grande vão enquadra o mar. A planta se organiza em torno dessa janela, com a sala de estar como centro da casa.',area:'195 m²',ano:'2023',f:[['Programa','Casa de praia'],['Destaque','Janela-paisagem'],['Status','Entregue']]},
+    {t:'Apartamento Planta',loc:'Moinhos de Vento · POA',yr:'2025',cat:'interiores',art:'p-planta',desc:'Reforma de interior onde cada centímetro foi desenhado: marcenaria sob medida, cozinha integrada e luz indireta em todos os ambientes.',area:'96 m²',ano:'2025',f:[['Programa','Reforma completa'],['Destaque','Marcenaria autoral'],['Status','Em obra']]},
+    {t:'Espaço Hall',loc:'Centro Histórico · POA',yr:'2022',cat:'comercial',art:'p-hall',desc:'Galeria comercial instalada em um sobrado tombado. Pé-direito alto, arcos originais e um mezanino leve em estrutura metálica.',area:'320 m²',ano:'2022',f:[['Programa','Galeria e coworking'],['Destaque','Mezanino metálico'],['Status','Entregue']]}
+  ];
+  var grid=$('#projGrid');
+  function card(p,i){
+    return '<button class="proj'+(p.wide?' wide':'')+'" type="button" data-i="'+i+'" aria-label="Ver projeto '+p.t+'">'+
+      '<div class="proj-art"><span class="cat">'+p.cat+'</span><svg viewBox="0 0 400 300" aria-hidden="true"><use href="#'+p.art+'"/></svg></div>'+
+      '<div class="proj-meta"><div><h3>'+p.t+'</h3><span class="loc">'+p.loc+'</span></div><span class="yr">'+p.yr+'</span></div>'+
+      '<p>'+p.desc.split('. ')[0]+'.</p></button>';
+  }
+  function render(cat){
+    grid.innerHTML=PROJ.map(function(p,i){return {p:p,i:i}}).filter(function(o){return cat==='todos'||o.p.cat===cat}).map(function(o){return card(o.p,o.i)}).join('');
+    $$('.proj',grid).forEach(function(b){b.addEventListener('click',function(){openLb(+b.getAttribute('data-i'))})});
+  }
+  $$('.fchip').forEach(function(c){c.addEventListener('click',function(){
+    $$('.fchip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');render(c.getAttribute('data-cat'));
+  })});
+  render('todos');
+
+  var lb=$('#lb'),lastFocus=null;
+  function openLb(i){
+    var p=PROJ[i];if(!p)return;lastFocus=document.activeElement;
+    $('#lbArt').innerHTML='<svg viewBox="0 0 400 300" role="img" aria-label="Ilustração do projeto '+p.t+'"><use href="#'+p.art+'"/></svg>';
+    $('#lbCat').textContent=p.cat+' · '+p.loc+' · '+p.yr;
+    $('#lbTitle').textContent=p.t;
+    $('#lbDesc').textContent=p.desc;
+    $('#lbFacts').innerHTML=p.f.concat([['Área',p.area]]).map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');
+    $('#lbCta').onclick=function(){closeLb()};
+    lb.classList.add('open');document.body.style.overflow='hidden';
+    $('.lb-close',lb).focus();
+  }
+  function closeLb(){lb.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+  $$('[data-close]',lb).forEach(function(el){el.addEventListener('click',closeLb)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))closeLb()});
+
+  function fail(id,on){$('#'+id).classList.toggle('err',on)}
+  $('#contForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nome=$('#cNome').value.trim(),email=$('#cEmail').value.trim(),tipo=$('#cTipo').value,msg=$('#cMsg').value.trim(),cid=$('#cCidade').value.trim();
+    var bad=false;
+    if(nome.length<2){fail('fNome',true);bad=true}else fail('fNome',false);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){fail('fEmail',true);bad=true}else fail('fEmail',false);
+    if(!tipo){fail('fTipo',true);bad=true}else fail('fTipo',false);
+    if(msg.length<10){fail('fMsg',true);bad=true}else fail('fMsg',false);
+    if(bad){var f=$('.field.err input,.field.err select,.field.err textarea');if(f)f.focus();return}
+    var rows=[['Nome',nome],['E-mail',email],['Projeto',tipo+(cid?' · '+cid:'')],['Mensagem',msg]];
+    $('#contSum').innerHTML=rows.map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1].replace(/</g,'&lt;').replace(/\n/g,' ')+'</b></div>'}).join('');
+    $('#contForm').style.display='none';$('#contOk').classList.add('show');
+  });
+  $('#contAgain').addEventListener('click',function(){
+    $('#contOk').classList.remove('show');$('#contForm').style.display='block';$('#contForm').reset();
+    $$('.field').forEach(function(f){f.classList.remove('err')});
+  });
+})();
+</script>
+</body>
+</html>
