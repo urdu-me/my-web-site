@@ -256,7 +256,6 @@ function render(){
  tweenTotal(c.total);
  tkPayLabel.textContent=p.label;tkPayBig.textContent=p.big;tkPaySub.textContent=p.sub;
  tkDays.textContent='pronto em ~'+c.days+' dias';
- cfgWhats.href='https://wa.me/5511999999999?text='+encodeURIComponent(specText(c));
  return c;
 }
 function setType(t){
@@ -309,10 +308,292 @@ $('#cfgCopy').addEventListener('click',function(){copyText(specText(compute()),'
 $('#cfgToContact').addEventListener('click',function(){
  var c=compute();
  $('#fMessage').value=specText(c);
+ var fn=$('#fName'),fc=$('#fContact');
+ if(fn&&!fn.value.trim()&&cfgName.value.trim())fn.value=cfgName.value.trim().replace(/\s+/g,' ');
+ if(fc&&!fc.value.trim()&&cfgPhone.value.trim())fc.value=cfgPhone.value.trim();
  $('#fPeca').value=c.total<=900?'retalho':(c.total<=2500?'primeiro':(c.total<=5500?'firme':'inteira'));
  document.getElementById('contato').scrollIntoView({behavior:reduced?'auto':'smooth'});
  toast('Ficha anexada ao pedido. Só falta seu nome.');
  setTimeout(function(){$('#fName').focus({preventScroll:true})},reduced?0:700);
+});
+
+/* ---------- ficha em PDF (gerada no navegador, sem bibliotecas) ---------- */
+var PDF_PAGE={W:595.28,H:841.89};
+var PDF_RGB={ink:[20,22,18],paper:[239,236,228],acid:[163,184,108],signal:[217,107,67],mut:[95,93,82]};
+var PDF_HELV={
+ h:[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],
+ b:[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584]
+};
+var PDF_REPL={'—':'-','–':'-','’':"'",'‘':"'",'“':'"','”':'"','…':'...','×':'x','•':'-','→':'->'};
+function pdfNum(v){return String(Math.round(v*100)/100)}
+function pdfRgb(c){return pdfNum(c[0]/255)+' '+pdfNum(c[1]/255)+' '+pdfNum(c[2]/255)}
+function pdfPlain(s){
+ s=String(s==null?'':s);
+ var o='';
+ for(var i=0;i<s.length;i++){
+  var ch=s.charAt(i);
+  if(PDF_REPL[ch]){o+=PDF_REPL[ch];continue}
+  var c=s.charCodeAt(i);
+  if(c===10||c===13||c===9){o+=' ';continue}
+  if(c<32)continue;
+  if(c<=255){o+=ch;continue}
+  var n=ch.normalize?ch.normalize('NFD'):ch;
+  if(n.length>1&&n.charCodeAt(0)<=255){o+=n.charAt(0);continue}
+  o+='?';
+ }
+ return o;
+}
+function pdfEsc(s){
+ var p=pdfPlain(s),o='';
+ for(var i=0;i<p.length;i++){var ch=p.charAt(i);o+=(ch==='\\'||ch==='('||ch===')')?('\\'+ch):ch}
+ return o;
+}
+function pdfCharW(ch,bold){
+ var c=ch.charCodeAt(0),t=bold?PDF_HELV.b:PDF_HELV.h;
+ if(c>=32&&c<=126)return t[c-32];
+ var n=ch.normalize?ch.normalize('NFD'):ch,b=n.charCodeAt(0);
+ if(b>=32&&b<=126)return t[b-32];
+ return 556;
+}
+function pdfWidth(s,mono,bold,size,sp){
+ var p=pdfPlain(s),w=0;
+ if(mono){w=p.length*600}else{for(var i=0;i<p.length;i++)w+=pdfCharW(p.charAt(i),bold)}
+ var v=w/1000*size;
+ if(sp&&p.length>1)v+=sp*(p.length-1);
+ return v;
+}
+function pdfText(s,x,y,font,size,color,align,sp){
+ var mono=(font==='C'||font==='CB'),bold=(font==='B'||font==='CB');
+ var w=pdfWidth(s,mono,bold,size,sp||0),xx=x;
+ if(align==='right')xx=x-w;else if(align==='center')xx=x-w/2;
+ var f=font==='B'?'/F2':font==='C'?'/F3':font==='CB'?'/F4':'/F1';
+ return 'BT '+f+' '+pdfNum(size)+' Tf '+pdfRgb(color)+' rg '+pdfNum(sp||0)+' Tc '+pdfNum(xx)+' '+pdfNum(PDF_PAGE.H-y)+' Td ('+pdfEsc(s)+') Tj ET\n';
+}
+function pdfFit(s,x,y,font,size,color,maxW,align,sp){
+ var mono=(font==='C'||font==='CB'),bold=(font==='B'||font==='CB'),fs=size;
+ while(fs>9&&pdfWidth(s,mono,bold,fs,sp||0)>maxW)fs-=0.5;
+ if(pdfWidth(s,mono,bold,fs,sp||0)>maxW){
+  var t=pdfPlain(s);
+  while(t.length>4&&pdfWidth(t+'...',mono,bold,fs,sp||0)>maxW)t=t.slice(0,-1);
+  s=t+'...';
+ }
+ return pdfText(s,x,y,font,fs,color,align,sp);
+}
+function pdfWrap(s,size,maxW){
+ var per=Math.max(8,Math.floor(maxW/(600/1000*size))),words=pdfPlain(s).split(/\s+/),lines=[],cur='';
+ words.forEach(function(w){
+  while(w.length>per){if(cur){lines.push(cur);cur=''}lines.push(w.slice(0,per));w=w.slice(per)}
+  if(!cur)cur=w;
+  else if(cur.length+1+w.length<=per)cur+=' '+w;
+  else{lines.push(cur);cur=w}
+ });
+ if(cur)lines.push(cur);
+ return lines;
+}
+function pdfRect(x,y,w,h,fill,stroke,lw,dash){
+ var o='q ';
+ if(fill)o+=pdfRgb(fill)+' rg ';
+ if(stroke)o+=pdfRgb(stroke)+' RG '+pdfNum(lw||1)+' w '+(dash?('['+dash.join(' ')+'] 0 d '):'');
+ o+=pdfNum(x)+' '+pdfNum(PDF_PAGE.H-y-h)+' '+pdfNum(w)+' '+pdfNum(h)+' re '+(fill&&stroke?'B':(fill?'f':'S'));
+ return o+' Q\n';
+}
+function pdfLine(x1,y1,x2,y2,color,lw,dash){
+ return 'q '+pdfRgb(color)+' RG '+pdfNum(lw||1)+' w '+(dash?('['+dash.join(' ')+'] 0 d '):'')+pdfNum(x1)+' '+pdfNum(PDF_PAGE.H-y1)+' m '+pdfNum(x2)+' '+pdfNum(PDF_PAGE.H-y2)+' l S Q\n';
+}
+function pdfCircle(cx,cy,r,color,lw){
+ var k=0.5523*r,x=cx,y=PDF_PAGE.H-cy;
+ function pt(a,b){return pdfNum(a)+' '+pdfNum(b)}
+ return 'q '+pdfRgb(color)+' RG '+pdfNum(lw)+' w '+pt(x+r,y)+' m '+
+  pt(x+r,y+k)+' '+pt(x+k,y+r)+' '+pt(x,y+r)+' c '+
+  pt(x-k,y+r)+' '+pt(x-r,y+k)+' '+pt(x-r,y)+' c '+
+  pt(x-r,y-k)+' '+pt(x-k,y-r)+' '+pt(x,y-r)+' c '+
+  pt(x+k,y-r)+' '+pt(x+r,y-k)+' '+pt(x+r,y)+' c S Q\n';
+}
+function pdfMark(x,y,s){
+ var k=s/64,t=s/64,o=pdfRect(x,y,s,s,PDF_RGB.ink),r;
+ [[8,8,48,10],[8,27,48,10],[8,46,48,10]].forEach(function(v){o+=pdfRect(x+v[0]*k,y+v[1]*k,v[2]*k,v[3]*k,PDF_RGB.paper)});
+ [[8,8,10,19],[8,37,10,19],[27,18,10,28],[46,8,10,19],[46,37,10,19]].forEach(function(v){o+=pdfRect(x+v[0]*k,y+v[1]*k,v[2]*k,v[3]*k,PDF_RGB.acid)});
+ o+='q '+pdfRgb(PDF_RGB.signal)+' RG '+pdfNum(5*t)+' w 1 J '+pdfNum(x+53*t)+' '+pdfNum(PDF_PAGE.H-(y+32*t))+' m '+pdfNum(x+58*t)+' '+pdfNum(PDF_PAGE.H-(y+32*t))+' '+pdfNum(x+60*t)+' '+pdfNum(PDF_PAGE.H-(y+26*t))+' '+pdfNum(x+59*t)+' '+pdfNum(PDF_PAGE.H-(y+18*t))+' c S Q\n';
+ o+=pdfCircle(x+59*t,y+13.4*t,3.4*t,PDF_RGB.signal,Math.max(0.9,2.4*t*0.8));
+ return o;
+}
+function pdfStampDate(){
+ var d=new Date(Date.now()-3*3600*1000);
+ function p(n){return String(n).padStart(2,'0')}
+ return 'D:'+d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate())+p(d.getUTCHours())+p(d.getUTCMinutes())+p(d.getUTCSeconds())+"-03'00'";
+}
+function pdfSlug(s){
+ var n=s.normalize?s.normalize('NFD'):s;
+ return n.replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,32)||'cliente';
+}
+function fichaFileName(who){return 'ficha-urdume-'+proto.toLowerCase()+'-'+pdfSlug(who.name)+'.pdf'}
+function buildFichaPdf(c,who){
+ var W=PDF_PAGE.W,H=PDF_PAGE.H,X=56,R=W-56,CW=R-X;
+ var t=TYPES[state.type],u=URG[state.urg],p=payLines(c);
+ var when=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date());
+ var o='';
+ o+=pdfRect(0,0,W,H,PDF_RGB.paper);
+ o+=pdfRect(28,28,W-56,H-56,null,PDF_RGB.ink,2.2);
+ o+=pdfRect(35,35,W-70,H-70,null,PDF_RGB.mut,0.8,[4,3.2]);
+ /* cabeçalho */
+ o+=pdfMark(X,50,40);
+ o+=pdfText('URDUME',X+52,77,'B',24,PDF_RGB.ink,'left',3.4);
+ o+=pdfText('ATELIÊ DE SOFTWARE',X+53,92,'C',6.8,PDF_RGB.mut,'left',1.7);
+ o+=pdfText('FICHA Nº '+proto,R,64,'CB',9,PDF_RGB.signal,'right',0.7);
+ o+=pdfText('emitida em '+when,R,79,'C',7.2,PDF_RGB.mut,'right');
+ o+=pdfText('fl. 01 / 01',R,92,'C',7.2,PDF_RGB.mut,'right');
+ o+=pdfLine(X,108,R,108,PDF_RGB.ink,1.6);
+ o+=pdfText('Ficha técnica',X,150,'B',32,PDF_RGB.ink);
+ o+=pdfText(('peça: '+t.label+' · ritmo: '+u.label).toUpperCase(),R,148,'CB',8.6,PDF_RGB.ink,'right',0.2);
+ /* cliente */
+ var cy=168;
+ o+=pdfRect(X,cy,CW,52,PDF_RGB.ink);
+ o+=pdfText('CLIENTE',X+14,cy+18,'C',6.8,PDF_RGB.acid,'left',1.8);
+ o+=pdfFit(who.name,X+14,cy+39,'B',14.5,PDF_RGB.paper,CW*0.6-28,'left',0);
+ o+=pdfText('WHATSAPP',X+CW*0.66,cy+18,'C',6.8,PDF_RGB.acid,'left',1.8);
+ o+=pdfFit(who.phone,X+CW*0.66,cy+39,'B',14.5,PDF_RGB.acid,CW*0.34-14,'left',0);
+ /* linhas da ficha */
+ var y=cy+52+32;
+ o+=pdfText('DESCRIÇÃO',X,y,'CB',7.2,PDF_RGB.mut,'left',1.4);
+ o+=pdfText('VALOR',R,y,'CB',7.2,PDF_RGB.mut,'right',1.4);
+ y+=8;
+ o+=pdfLine(X,y,R,y,PDF_RGB.ink,1.2);
+ var rh=22;
+ c.rows.forEach(function(r){
+  y+=rh;
+  o+=pdfText(r.k,X,y-6.5,'C',9.2,PDF_RGB.ink);
+  o+=pdfText(BRL0.format(r.v),R,y-6.5,'CB',9.2,PDF_RGB.ink,'right');
+  o+=pdfLine(X,y+1,R,y+1,PDF_RGB.mut,0.6,[3,2.4]);
+ });
+ if(c.mult!==1){
+  y+=rh;
+  o+=pdfText('Ritmo '+u.label,X,y-6.5,'C',9.2,PDF_RGB.ink);
+  o+=pdfText('× '+String(c.mult).replace('.',','),R,y-6.5,'CB',9.2,PDF_RGB.ink,'right');
+  o+=pdfLine(X,y+1,R,y+1,PDF_RGB.mut,0.6,[3,2.4]);
+ }
+ y+=10;
+ o+=pdfLine(X,y,R,y,PDF_RGB.ink,1.6);
+ y+=30;
+ o+=pdfText('TOTAL DA PEÇA',X,y,'CB',9,PDF_RGB.ink,'left',1.4);
+ o+=pdfText(BRL0.format(c.total),R,y+1,'B',19,PDF_RGB.ink,'right');
+ y+=12;
+ /* pagamento */
+ var ph=86;
+ o+=pdfRect(X,y,CW,ph,PDF_RGB.ink);
+ o+=pdfText('PAGAMENTO · '+p.label.toUpperCase(),X+16,y+19,'C',7,PDF_RGB.acid,'left',1.4);
+ o+=pdfFit(p.big,X+16,y+52,'B',26,PDF_RGB.acid,CW-32,'left',0);
+ o+=pdfText(p.sub,X+16,y+72,'C',8,PDF_RGB.paper);
+ y+=ph+20;
+ /* chips */
+ var cx=X;
+ [['pronto em ~'+c.days+' dias',true],['fila: entra em até 3 dias',false],['7 dias de garantia',false]].forEach(function(ch){
+  var txt=ch[0].toUpperCase(),hot=ch[1],w=pdfWidth(txt,true,true,7.8,0)+18;
+  if(hot){o+=pdfRect(cx,y,w,23,PDF_RGB.ink);o+=pdfText(txt,cx+9,y+15,'CB',7.8,PDF_RGB.acid)}
+  else{o+=pdfRect(cx,y,w,23,PDF_RGB.paper,PDF_RGB.ink,1.1);o+=pdfText(txt,cx+9,y+15,'CB',7.8,PDF_RGB.ink)}
+  cx+=w+8;
+ });
+ y+=23+18;
+ /* letra miúda */
+ var disc='* preço fechado por escrito antes de começar. 7 dias de garantia: não gostou do resultado, devolvemos o sinal. se o escopo crescer, avisamos antes — nunca depois. hospedagem e domínio ficam à parte, no seu nome, fora desta ficha.';
+ pdfWrap(disc,7.6,CW).forEach(function(ln,i){o+=pdfText(ln,X,y+i*11.5,'C',7.6,PDF_RGB.mut)});
+ y+=pdfWrap(disc,7.6,CW).length*11.5+7;
+ var priv='Seus dados (nome e WhatsApp) ficam só neste PDF e na conversa que você abrir: o arquivo é gerado no seu navegador e nada é enviado pelo site.';
+ pdfWrap(priv,7.6,CW).forEach(function(ln,i){o+=pdfText(ln,X,y+i*11.5,'C',7.6,PDF_RGB.mut)});
+ /* rodapé */
+ var fy=H-80;
+ o+=pdfLine(X,fy-12,R,fy-12,PDF_RGB.ink,1,[4,3]);
+ o+=pdfText('URDUME · ateliê de software',X,fy+2,'CB',8.4,PDF_RGB.ink,'left',0.8);
+ o+=pdfText('feito à mão. preço de gente.',X,fy+15,'C',7.4,PDF_RGB.mut);
+ o+=pdfText('ola@urdume.dev · +55 11 99999-9999',R,fy+2,'C',7.4,PDF_RGB.ink,'right');
+ o+=pdfText('wa.me/5511999999999 · urdume.vercel.app',R,fy+15,'C',7.4,PDF_RGB.mut,'right');
+ return o;
+}
+function buildPdfBytes(o){
+ var objs=[];
+ objs.push('<< /Type /Catalog /Pages 2 0 R >>');
+ objs.push('<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+ objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pdfNum(PDF_PAGE.W)+' '+pdfNum(PDF_PAGE.H)+'] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R /F4 8 0 R >> >> /Contents 4 0 R >>');
+ objs.push('<< /Length '+o.length+' >>\nstream\n'+o+'endstream');
+ objs.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+ objs.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ objs.push('<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>');
+ objs.push('<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>');
+ objs.push('<< /Title ('+pdfEsc('Ficha técnica '+proto+' — URDUME')+') /Author ('+pdfEsc('URDUME — Ateliê de Software')+') /Creator (URDUME - urdume.vercel.app) /Producer (URDUME ficha técnica em PDF) /CreationDate ('+pdfStampDate()+') >>');
+ var out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n',offs=[],i;
+ for(i=0;i<objs.length;i++){offs.push(out.length);out+=(i+1)+' 0 obj\n'+objs[i]+'\nendobj\n'}
+ var xref=out.length;
+ out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+ for(i=0;i<offs.length;i++){var s=String(offs[i]);while(s.length<10)s='0'+s;out+=s+' 00000 n \n'}
+ out+='trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R /Info 9 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';
+ var bytes=new Uint8Array(out.length);
+ for(i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&255;
+ return bytes;
+}
+function fichaPdfBlob(c,who){return new Blob([buildPdfBytes(buildFichaPdf(c,who))],{type:'application/pdf'})}
+function baixarFichaPdf(c,who){
+ var url=URL.createObjectURL(fichaPdfBlob(c,who)),a=document.createElement('a');
+ a.href=url;a.download=fichaFileName(who);a.rel='noopener';a.style.display='none';
+ document.body.appendChild(a);a.click();document.body.removeChild(a);
+ setTimeout(function(){URL.revokeObjectURL(url)},15000);
+}
+function fichaZapText(c,who){
+ var p=payLines(c),t=TYPES[state.type];
+ return 'Oi! Segue minha ficha técnica '+proto+' da URDUME em PDF.\nCliente: '+who.name+' · WhatsApp: '+who.phone+'\nPeça: '+t.label+' · '+BRL0.format(c.total)+' · '+p.big+'\nArquivo: '+fichaFileName(who);
+}
+var cfgName=$('#cfgName'),cfgPhone=$('#cfgPhone');
+function readWho(){
+ var name=cfgName.value.trim().replace(/\s+/g,' '),phone=cfgPhone.value.trim();
+ var digits=phone.replace(/\D/g,'');
+ var okName=name.length>=2&&name.length<=80;
+ var okPhone=/^[\d\s()+.-]+$/.test(phone)&&digits.length>=10&&digits.length<=13;
+ var wN=cfgName.closest('.tk-field'),wP=cfgPhone.closest('.tk-field');
+ if(wN)wN.classList.toggle('bad',!okName);
+ if(wP)wP.classList.toggle('bad',!okPhone);
+ if(okName)cfgName.removeAttribute('aria-invalid');else cfgName.setAttribute('aria-invalid','true');
+ if(okPhone)cfgPhone.removeAttribute('aria-invalid');else cfgPhone.setAttribute('aria-invalid','true');
+ if(!okName||!okPhone){
+  toast('Falta seu nome e WhatsApp na ficha pra gerar o PDF. Confere os campos marcados.','warn');
+  (okName?cfgPhone:cfgName).focus();
+  return null;
+ }
+ return {name:name,phone:phone};
+}
+[cfgName,cfgPhone].forEach(function(el){
+ el.addEventListener('input',function(){
+  var w=el.closest('.tk-field');if(w)w.classList.remove('bad');
+  el.removeAttribute('aria-invalid');
+ });
+});
+$('#cfgPdf').addEventListener('click',function(){
+ var who=readWho();if(!who)return;
+ baixarFichaPdf(compute(),who);
+ toast('Ficha em PDF baixada: '+fichaFileName(who));
+});
+cfgWhats.addEventListener('click',function(e){
+ var who=readWho();
+ if(!who){e.preventDefault();return}
+ var c=compute(),fname=fichaFileName(who),blob=fichaPdfBlob(c,who);
+ var text=fichaZapText(c,who);
+ var url='https://wa.me/5511999999999?text='+encodeURIComponent(text);
+ var mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+ var file=null;
+ if(mobile&&typeof File==='function'){try{file=new File([blob],fname,{type:'application/pdf'})}catch(err){file=null}}
+ if(file&&navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){
+  e.preventDefault();
+  navigator.share({files:[file],title:'Ficha técnica '+proto+' — URDUME',text:text}).then(function(){
+   toast('PDF pronto no compartilhamento. Escolha o WhatsApp e envie.');
+  }).catch(function(err){
+   if(err&&err.name==='AbortError')return;
+   baixarFichaPdf(c,who);
+   cfgWhats.href=url;
+   window.open(url,'_blank','noopener');
+   toast('PDF baixado. Anexa o arquivo na conversa do WhatsApp que abrimos.');
+  });
+  return;
+ }
+ baixarFichaPdf(c,who);
+ cfgWhats.href=url;
+ toast('PDF baixado. Anexa o arquivo na conversa do WhatsApp que abriu.');
 });
 
 /* ---------- price tag picks ---------- */
