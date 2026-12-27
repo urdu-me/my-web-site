@@ -2,6 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/moldes",
+      "destination": "/modelos",
+      "permanent": true
+    },
+    {
+      "source": "/moldes.html",
+      "destination": "/modelos",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(styles|scripts)/(.*)",

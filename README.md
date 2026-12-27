@@ -16,7 +16,7 @@ Sites, sistemas e automações sob medida a partir de **R$ 390**, em **12x sem j
 | Peça Inteira (sistema completo) | R$ 6.900 | 12x de R$ 575,00 | ~45 dias | — |
 | Clube Urdume | R$ 200/mês | — | contínuo | 2 alterações simples/mês (até 30 min cada), suporte no WhatsApp em dias úteis e backup diário; hospedagem e domínio à parte |
 
-No configurador: App simples a partir de R$ 5.900, seções/telas adicionais a partir de R$ 70–R$ 220, integrações a partir de R$ 70–R$ 200, acabamentos (logo R$ 190, textos R$ 120, domínio + e-mail R$ 90, aula em vídeo R$ 80), 5% de desconto à vista, 12x sem juros ou 30% de entrada + 10x. Os moldes (`moldes.html`) têm tabela própria (estilos a partir de R$ 630).
+No configurador: App simples a partir de R$ 5.900, seções/telas adicionais a partir de R$ 70–R$ 220, integrações a partir de R$ 70–R$ 200, acabamentos (logo R$ 190, textos R$ 120, domínio + e-mail R$ 90, aula em vídeo R$ 80), 5% de desconto à vista, 12x sem juros ou 30% de entrada + 10x. Os modelos (`modelos.html`) seguem a mesma tabela: sites a partir de R$ 690, sistemas a partir de R$ 2.900 e apps a partir de R$ 5.900.
 
 **Hospedagem e domínio:** são custos à parte, pagos pelo cliente no nome dele (sem estarem embutidos no preço da peça nem no Clube). Todos os clientes usam o mesmo servidor padronizado da oficina, para terem valores iguais de hospedagem; a tabela pública desses valores ainda será definida. Domínio .com.br: R$ 40/ano no Registro.br.
 
@@ -48,15 +48,7 @@ Vitrine de **modelos reais** — demos navegáveis de sites, sistemas e apps, n�
 - **Apps** (a partir de R$ 5.900, ~35 dias): `app-pulso` (treino) e `app-mesa` (pedidos na mesa).
 - **Vitrine**: cards gerados por `scripts/modelos.js` com prévia ao vivo em `<iframe>` escalado (lazy, redimensionado por `ResizeObserver`), filtros por tipo com contagem, modal visualizador com alternador desktop/tablet/celular, recarregar, abrir em nova aba, CTA de WhatsApp por modelo, foco preso, `Esc`/scrim e scroll lock; seções de preços (tabela pública + Clube Urdume) e processo em quatro passos.
 
-### URDUME · Moldes (`moldes.html`)
-
-Página separada com a biblioteca interativa de **16 estilos visuais × 14 tipos de negócio** (224 combinações), usando os mesmos tokens suavizados do site:
-
-- **Catálogo de moldes**: prévias ao vivo de cada estilo já vestidas com um negócio diferente, filtro por tipo (populares ou alternativos) e por personalidade, busca textual e ordenação (relevância, mais pedidos, menor preço, mais rápido), além da ficha completa em modal.
-- **Laboratório de adaptação**: troque estilo, ramo, nome, frase, domínio, cores, tema (claro/escuro), expressão, respiro, escala tipográfica, textura, blocos de conteúdo, integrações, textos e aula gravada — com prévia ao vivo em desktop/tablet/celular, modo **desfile** (tour automático pelos estilos), ficha de investimento e prazo em tempo real, desfazer/restaurar e versões salvas em `localStorage`.
-- **Prova lado a lado**: o mesmo negócio em três estilos diferentes (Bruto, Ateliê e Terminal).
-- **Brief e pedido**: brief copiável, download em `.json`, link direto para WhatsApp e modal de pedido com validação, protocolo e mensagem pronta.
-- **Hero com malha têxtil em `<canvas>`** e detalhes de interface (relógio BRT, barra de progresso de leitura, acordeão de perguntas, menu mobile e botão voltar ao topo).
+A antiga biblioteca de "moldes" (16 estilos × 14 negócios) foi aposentada: a vitrine de modelos é o único catálogo público. URLs antigas (`/moldes`) redirecionam para `/modelos` na Vercel.
 
 ---
 
@@ -65,16 +57,13 @@ Página separada com a biblioteca interativa de **16 estilos visuais × 14 tipos
 ```text
 my-web-site/
 ├── index.html          # Home institucional e símbolos SVG da marca
-├── moldes.html         # URDUME · Moldes: biblioteca de estilos, laboratório e pedido
 ├── modelos.html        # URDUME · Modelos: vitrine de demos navegáveis
 ├── modelos/            # 7 demos autocontidos (sites, sistemas e apps)
 ├── styles/
 │   ├── main.css        # Design system, tokens, layout responsivo e animações
-│   ├── moldes.css      # Estilos da página de moldes e prévias dos 16 estilos
 │   └── modelos.css     # Estilos da vitrine, cards, modal visualizador e seções
 ├── scripts/
 │   ├── main.js         # Canvas interativo, configurador, Brand Lab e UI
-│   ├── moldes.js       # Catálogo, laboratório ao vivo, brief, versões e canvas
 │   └── modelos.js      # Dados dos modelos, filtros, prévias em iframe e visualizador
 ├── vercel.json         # Configuração de URLs limpas, cache e headers na Vercel
 ├── .gitignore
@@ -98,7 +87,7 @@ my-web-site/
 | Azul claro (`--blue-soft`) | Apoio em fundo escuro | `#8599E0` |
 | Âmbar (`--amber`) | Detalhes e etiquetas | `#D99B38` |
 
-Tipografia: **Syne** (títulos), **Space Grotesk** (texto corrido) e **Space Mono** (etiquetas e dados técnicos). A página de moldes também carrega **DM Serif Display** para os estilos serifados (Ateliê, Jardim e Revista).
+Tipografia: **Syne** (títulos), **Space Grotesk** (texto corrido) e **Space Mono** (etiquetas e dados técnicos). Os demos da vitrine usam fontes próprias por marca, com fallback de sistema.
 
 ---
 
