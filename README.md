@@ -4,7 +4,19 @@
 
 **Feito à mão. Preço de gente.**
 
-Sites, sistemas e automações sob medida a partir de **R$ 490**, em **12x sem juros**, com preço fechado antes de começar, código 100% seu e 7 dias de garantia.
+Sites, sistemas e automações sob medida a partir de **R$ 390**, em **12x sem juros**, com preço fechado antes de começar, código 100% seu e 7 dias de garantia.
+
+### Tabela pública de preços
+
+| Peça | À vista | 12x sem juros | Prazo | Base no configurador |
+| :--- | :--- | :--- | :--- | :--- |
+| Retalho (automação) | R$ 390 | 12x de R$ 32,50 | ~3 dias | automação a partir de R$ 390 |
+| Primeiro Ponto (site) | R$ 690 | 12x de R$ 57,50 | ~7 dias | site a partir de R$ 690 |
+| Ponto Firme (sistema) | R$ 2.900 | 12x de R$ 241,67 | ~21 dias | sistema a partir de R$ 2.900 |
+| Peça Inteira (sistema completo) | R$ 6.900 | 12x de R$ 575,00 | ~45 dias | — |
+| Clube Urdume | R$ 59/mês | — | contínuo | — |
+
+No configurador: App simples a partir de R$ 5.900, seções/telas adicionais a partir de R$ 70–R$ 220, integrações a partir de R$ 70–R$ 200, acabamentos (logo R$ 190, textos R$ 120, domínio + e-mail R$ 90, aula em vídeo R$ 80), 5% de desconto à vista, 12x sem juros ou 30% de entrada + 10x. Os moldes (`moldes.html`) têm tabela própria (estilos a partir de R$ 630).
 
 </div>
 

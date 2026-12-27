@@ -179,10 +179,10 @@ budgetEl.addEventListener('input',updateMatcher);
 
 /* ---------- configurator ---------- */
 var TYPES={
- site:{label:'Site',base:490,unit:90,unitName:'seções & páginas',slider:'Seções & páginas',integUnit:90,days:7},
- sistema:{label:'Sistema',base:1900,unit:140,unitName:'telas do painel',slider:'Telas do painel',integUnit:150,days:21},
- app:{label:'App simples',base:3900,unit:180,unitName:'telas do app',slider:'Telas do app',integUnit:180,days:35},
- auto:{label:'Automação',base:290,unit:60,unitName:'rotinas & robôs',slider:'Rotinas & robôs',integUnit:60,days:3}
+ site:{label:'Site',base:690,unit:90,unitName:'seções & páginas',slider:'Seções & páginas',integUnit:90,days:7},
+ sistema:{label:'Sistema',base:2900,unit:180,unitName:'telas do painel',slider:'Telas do painel',integUnit:200,days:21},
+ app:{label:'App simples',base:5900,unit:220,unitName:'telas do app',slider:'Telas do app',integUnit:200,days:35},
+ auto:{label:'Automação',base:390,unit:70,unitName:'rotinas & robôs',slider:'Rotinas & robôs',integUnit:70,days:3}
 };
 var URG=[{label:'Padrão',mult:1,speed:1},{label:'Com pressa',mult:1.25,speed:1.4},{label:'Pra ontem',mult:1.5,speed:1.7}];
 var state={type:'site',modules:5,integ:1,urg:0,pay:1,logo:false,textos:false,dominio:true,aula:false};
@@ -309,7 +309,7 @@ $('#cfgCopy').addEventListener('click',function(){copyText(specText(compute()),'
 $('#cfgToContact').addEventListener('click',function(){
  var c=compute();
  $('#fMessage').value=specText(c);
- $('#fPeca').value=c.total<=350?'retalho':(c.total<=900?'primeiro':(c.total<=2600?'firme':'inteira'));
+ $('#fPeca').value=c.total<=900?'retalho':(c.total<=2500?'primeiro':(c.total<=5500?'firme':'inteira'));
  document.getElementById('contato').scrollIntoView({behavior:reduced?'auto':'smooth'});
  toast('Ficha anexada ao pedido. Só falta seu nome.');
  setTimeout(function(){$('#fName').focus({preventScroll:true})},reduced?0:700);
@@ -327,7 +327,7 @@ $$('[data-pick]').forEach(function(btn){
   var k=btn.getAttribute('data-pick');
   if(k==='clube'){
    $('#fPeca').value='clube';
-   $('#fMessage').value='Quero entrar no Clube Urdume (R$ 49/mês). Meu negócio: ';
+   $('#fMessage').value='Quero entrar no Clube Urdume (R$ 59/mês). Meu negócio: ';
    document.getElementById('contato').scrollIntoView({behavior:reduced?'auto':'smooth'});
    toast('Clube selecionado. Conta pra gente do seu negócio.');
    setTimeout(function(){$('#fName').focus({preventScroll:true})},reduced?0:700);
